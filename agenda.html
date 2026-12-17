@@ -88,7 +88,8 @@ label{font-size:13px;font-weight:700;color:var(--mut);display:flex;flex-directio
 .toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#1D1A16;color:#fff;padding:12px 18px;border-radius:12px;font-weight:600;opacity:0;transition:.3s;pointer-events:none;z-index:60}
 .toast.on{opacity:1}
 .hide{display:none!important}
-@media(max-width:820px){.app{grid-template-columns:1fr}aside{flex-direction:row;overflow-x:auto;padding:10px;gap:4px;align-items:center}.logo{padding:0 8px}.tenant,.plan{display:none}nav{display:flex;gap:4px}nav button{white-space:nowrap}.two,.book{grid-template-columns:1fr}}
+@media(max-width:820px){.app{grid-template-columns:1fr}aside{flex-direction:row;overflow-x:auto;padding:10px;gap:4px;align-items:center}.logo{padding:0 8px}.tenant,.plan{display:none}nav{display:flex;gap:4px}nav button{white-space:nowrap;width:auto;flex:none}.logo{flex:none}nav{flex:none}.two,.book{grid-template-columns:1fr}}
+.pvp aside,.pvp main>.top,.pvp .book>.card{display:none}.pvp .app{display:block;min-height:100vh}.pvp main{padding:0}.pvp .book{display:block}.pvp .phone{padding:0;border-radius:0;box-shadow:none;background:none}.pvp .scr{height:100vh;border-radius:0}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
