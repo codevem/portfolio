@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Clínica Sorrir · Atendimento automático</title>
+<meta name="claude:search" content="Demo de um atendimento automático no WhatsApp para clínica odontológica. O paciente conversa com o robô, tira dúvidas de preço e endereço e marca consulta sozinho; ao lado, o painel da clínica mostra as conversas e os agendamentos criados.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#E9F1F7;--ink:#10243A;--mut:#5B6E82;--line:#D5E1EB;--acc:#0E7FD0;--wa:#075E54;--wa2:#DCF8C6;--chat:#ECE5DD}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 Figtree,system-ui,sans-serif;overflow-x:clip}
+button,input{font:inherit;color:inherit}button{cursor:pointer}
+.stage{max-width:1240px;margin:0 auto;padding:24px 16px;display:grid;grid-template-columns:minmax(0,400px) minmax(0,1fr);gap:28px;align-items:start}
+.intro{grid-column:1/-1}
+.intro h1{margin:0;font-size:clamp(26px,3.4vw,40px);line-height:1.05;font-weight:800}
+.intro p{margin:6px 0 0;color:var(--mut);max-width:70ch}
+.phone{width:min(390px,100%);margin:0 auto;background:#111;border-radius:44px;padding:12px;box-shadow:0 30px 70px #10243a44}
+.scr{border-radius:34px;overflow:hidden;height:740px;display:flex;flex-direction:column;background:var(--chat)}
+.wh{background:var(--wa);color:#fff;display:flex;gap:10px;align-items:center;padding:30px 14px 12px}
+.wh .av{width:40px;height:40px;border-radius:50%;background:#fff;display:grid;place-items:center;color:var(--acc);font-weight:800}
+.wh small{opacity:.8;display:block}
+.msgs{flex:1;overflow-y:auto;padding:12px 10px;display:flex;flex-direction:column;gap:6px;background:var(--chat)}
+.m{max-width:84%;padding:8px 10px 18px;border-radius:10px;position:relative;white-space:pre-wrap;box-shadow:0 1px 1px #0001;font-size:14.5px}
+.m.bot{background:#fff;align-self:flex-start;border-top-left-radius:2px}
+.m.me{background:var(--wa2);align-self:flex-end;border-top-right-radius:2px}
+.m time{position:absolute;right:8px;bottom:3px;font-size:11px;color:#667}
+.qr{display:flex;flex-direction:column;gap:5px;align-self:flex-start;width:84%}
+.qr button{background:#fff;border:0;border-radius:10px;padding:10px;color:#0a7cff;font-weight:700;min-height:42px;box-shadow:0 1px 1px #0001}
+.qr button:hover{background:#f5fbff}
+.typing{align-self:flex-start;background:#fff;border-radius:10px;padding:10px 14px;display:flex;gap:4px}
+.typing i{width:7px;height:7px;border-radius:50%;background:#999;animation:b 1s infinite}
+.typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
+@keyframes b{0%,60%,100%{transform:none}30%{transform:translateY(-4px)}}
+.inp{display:flex;gap:6px;padding:8px;background:#F0F0F0}
+.inp input{flex:1;border:0;border-radius:99px;padding:10px 16px;font-size:16px;min-height:44px}
+.inp button{width:44px;height:44px;border-radius:50%;border:0;background:var(--wa);color:#fff;display:grid;place-items:center}
+button:focus-visible,input:focus-visible{outline:3px solid #7cc0ef;outline-offset:1px}
+.panel{display:flex;flex-direction:column;gap:14px}
+.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px}
+.kp{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.kp small{color:var(--mut);font-weight:600}.kp b{display:block;font-size:26px;font-weight:800}
+.ph{display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap}
+.ph h2{margin:0;font-size:20px}
+.conv{display:flex;flex-direction:column}
+.conv>div{display:grid;grid-template-columns:40px 1fr auto;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.ca{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font-weight:800;color:#fff}
+.tag{font-size:12px;font-weight:700;border-radius:99px;padding:2px 10px;white-space:nowrap}
+.t-bot{background:#E3F1FC;color:var(--acc)}.t-ag{background:#DDF3E4;color:#1D7A45}.t-hum{background:#FFF0D6;color:#9A6200}
+.sch{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:10px}
+.sch div{border-left:4px solid var(--acc);background:#F4F9FD;border-radius:8px;padding:10px 12px}
+.sch div.new{border-color:#1D9E55;background:#EAF8EF;animation:pop 1s}
+@keyframes pop{from{transform:scale(.95)}to{transform:none}}
+.flow{display:flex;gap:6px;flex-wrap:wrap}
+.flow button:hover{border-color:var(--acc);color:var(--acc)}.conv>div{cursor:pointer}.conv>div:hover{background:#F4F9FD}.det{grid-column:1/-1;background:#F4F9FD;border-radius:10px;padding:10px;font-size:14px}
+.flow button{cursor:pointer;font:inherit;color:inherit;min-height:38px;background:#F4F9FD;border:1px solid var(--line);border-radius:8px;padding:6px 10px;font-size:13px;font-weight:600}
+.mut{color:var(--mut)}
+@media(max-width:900px){.stage{grid-template-columns:1fr}}
+@media(max-width:430px){.phone{padding:0;background:none;box-shadow:none}.scr{border-radius:18px;height:78vh}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+</head>
+<body>
+<div class="stage">
+ <div class="intro"><h1>Clínica Sorrir: atendimento automático no WhatsApp</h1><p>O robô responde na hora, 24 horas por dia, tira dúvidas e marca a consulta direto na agenda. Converse com ele no celular (pode clicar nos botões ou digitar) e veja o painel da clínica atualizar.</p></div>
+ <div class="phone"><div class="scr">
+   <div class="wh"><div class="av">S</div><div><b>Clínica Sorrir</b><small id="ws">online</small></div></div>
+   <div class="msgs" id="msgs" aria-live="polite"></div>
+   <form class="inp" id="f"><input id="t" placeholder="Mensagem" autocomplete="off" aria-label="Mensagem"><button aria-label="Enviar"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M3 20l18-8L3 4v6l12 2-12 2z"/></svg></button></form>
+ </div></div>
+ <section class="panel" aria-label="Painel da clínica">
+   <div class="kp" id="kp"></div>
+   <div class="card"><div class="ph"><h2>Conversas de hoje</h2><span class="mut">quem o robô resolveu e quem foi para a recepção</span></div><div class="conv" id="conv"></div></div>
+   <div class="card"><div class="ph"><h2>Agendamentos feitos pelo robô</h2></div><div class="sch" id="sch" style="margin-top:10px"></div></div>
+   <div class="card"><h2 style="margin:0 0 8px;font-size:20px">Fluxo configurado</h2><p class="mut" style="margin:0 0 8px">Clique numa etapa para ver o robô em ação no celular.</p><div class="flow" id="flow"><button data-fl="ola">Saudação</button><button data-fl="menu">Menu</button><button data-fl="ag">Agendar</button><button data-fl="pr">Preços e convênios</button><button data-fl="end">Endereço</button><button data-fl="hum">Recepção humana</button><button data-fl="lem">Lembrete 24h antes</button><button data-fl="pes">Pesquisa pós-consulta</button></div></div>
+ </section>
+</div>
+<script src="cv.js"></script>
+<script>
+{
+const $=i=>document.getElementById(i);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const now=()=>new Date().toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'});
+const SVC=[['Avaliação gratuita','grátis'],['Limpeza e profilaxia','R$ 180'],['Clareamento a laser','R$ 890'],['Avaliação para aparelho','grátis'],['Implante (avaliação)','grátis']];
+const CONV=[{n:'Patrícia M.',c:'#E07A5F',l:'Agendou limpeza para quinta 10h',t:'t-ag',s:'Agendado'},{n:'Roberto',c:'#3D8EB9',l:'Perguntou se aceita Amil',t:'t-bot',s:'Resolvido'},{n:'Fernanda L.',c:'#8E6BBF',l:'Quer orçamento de prótese',t:'t-hum',s:'Recepção'},{n:'Caio',c:'#4E9F6E',l:'Pediu endereço às 23h14',t:'t-bot',s:'Resolvido'}];
+const SCH=[{n:'Patrícia M.',s:'Limpeza e profilaxia',d:'Qui 10:00'},{n:'Lucas T.',s:'Avaliação gratuita',d:'Sex 14:30'},{n:'Sônia R.',s:'Clareamento a laser',d:'Sex 17:00'}];
+let st={step:'menu'},stats={c:41,auto:34,ag:9};
+function panel(){
+  $('kp').innerHTML=`<div class="card"><small>Conversas hoje</small><b>${stats.c}</b></div><div class="card"><small>Resolvidas pelo robô</small><b>${Math.round(stats.auto/stats.c*100)}%</b></div><div class="card"><small>Consultas marcadas</small><b>${stats.ag}</b></div><div class="card"><small>Tempo de resposta</small><b>2 s</b></div>`;
+  $('conv').innerHTML=CONV.map((c,i)=>`<div data-cv="${i}" tabindex="0" role="button"><span class="ca" style="background:${c.c}">${esc(c.n[0])}</span><div><b>${esc(c.n)}</b><br><small class="mut">${esc(c.l)}</small></div><span class="tag ${c.t}">${c.s}</span></div>`).join('');
+  $('sch').innerHTML=SCH.map(s=>`<div class="${s.new?'new':''}"><b>${esc(s.d)}</b><br>${esc(s.n)}<br><small class="mut">${esc(s.s)}</small></div>`).join('');
+}
+function add(cls,html){const d=document.createElement('div');d.className='m '+cls;d.innerHTML=(cls==='bot'?html.replace(/\*(.+?)\*/g,'<b>$1</b>'):html)+`<time>${now()}${cls==='me'?' ✓✓':''}</time>`;$('msgs').appendChild(d);scroll()}
+function scroll(){const m=$('msgs');m.scrollTop=m.scrollHeight}
+function qr(opts){const d=document.createElement('div');d.className='qr';d.innerHTML=opts.map((o,i)=>`<button data-o="${i}">${esc(o[0])}</button>`).join('');d.onclick=e=>{const b=e.target.closest('button');if(!b)return;d.remove();const o=opts[+b.dataset.o];add('me',esc(o[0]));o[1]()};$('msgs').appendChild(d);scroll()}
+function clearQR(){document.querySelectorAll('.qr').forEach(q=>q.remove())}
+function bot(text,opts,delay=900){
+  clearQR();const t=document.createElement('div');t.className='typing';t.innerHTML='<i></i><i></i><i></i>';$('msgs').appendChild(t);scroll();$('ws').textContent='digitando…';
+  setTimeout(()=>{t.remove();$('ws').textContent='online';add('bot',text);if(opts)qr(opts)},delay);
+}
+function days(){const r=[];const d=new Date();while(r.length<3){d.setDate(d.getDate()+1);if(d.getDay()>0&&d.getDay()<6)r.push(new Date(d))}return r}
+const dl=d=>d.toLocaleDateString('pt-BR',{weekday:'short',day:'2-digit',month:'2-digit'}).replace('.','');
+function menu(t){st={step:'menu'};bot(t||'Como posso te ajudar?',[['Agendar consulta',agendar],['Preços e convênios',precos],['Endereço e horário',endereco],['Falar com a recepção',humano]])}
+function agendar(){st={step:'svc'};bot('Ótimo! Qual atendimento você procura?',SVC.map(s=>[s[0]+' · '+s[1],()=>dia(s[0])]))}
+function dia(s){st={step:'dia',s};bot(`*${s}*. Tenho estes dias com horário livre:`,days().map(d=>[dl(d),()=>hora(d)]))}
+function hora(d){st.d=d;const H=['08:30','10:00','14:30','16:00','18:30'].filter((_,i)=>(d.getDate()+i)%4);bot(`Horários para ${dl(d)}:`,H.map(h=>[h,()=>{st.h=h;st.step='nome';bot('Perfeito. Para confirmar, me diz seu nome completo?')}]))}
+function confirmar(nome){st.n=nome;st.step='conf';bot(`Confere, ${esc(nome.split(' ')[0])}?\n\n📅 ${dl(st.d)} às ${st.h}\n🦷 ${st.s}\n📍 Av. Brasil, 1500 · sala 302`,[['Confirmar',()=>{
+  SCH.unshift({n:nome,s:st.s,d:dl(st.d)+' '+st.h,new:true});stats.ag++;stats.c++;stats.auto++;CONV.unshift({n:nome,c:'#0E7FD0',l:'Agendou '+st.s.toLowerCase()+' pelo robô',t:'t-ag',s:'Agendado'});panel();
+  bot('Consulta marcada! ✅ Vou te lembrar 24 horas antes. Se precisar remarcar, é só chamar aqui.',[['Voltar ao menu',()=>menu()]])}],['Mudar horário',()=>dia(st.s)]])}
+function precos(){bot('Avaliação é *gratuita*.\nLimpeza: R$ 180\nClareamento a laser: R$ 890\nAparelho: a partir de R$ 189/mês\n\nAceitamos Amil Dental, Bradesco Dental e OdontoPrev. Parcelamos em até 10× no cartão.',[['Agendar avaliação grátis',()=>dia('Avaliação gratuita')],['Voltar ao menu',()=>menu()]])}
+function endereco(){bot('📍 Av. Brasil, 1500 · sala 302 · Centro\nEstacionamento conveniado no prédio.\n\n🕗 Seg a sex 8h às 20h · sáb 8h às 13h',[['Agendar consulta',agendar],['Voltar ao menu',()=>menu()]])}
+function humano(){stats.c++;CONV.unshift({n:'Você',c:'#9A6200',l:'Pediu para falar com a recepção',t:'t-hum',s:'Recepção'});panel();bot('Certo! Já avisei a recepção. A Júlia te responde em instantes por aqui. (Na demo, ela não vai responder 🙂)',[['Voltar ao menu',()=>menu()]])}
+$('f').addEventListener('submit',e=>{e.preventDefault();const v=$('t').value.trim();if(!v)return;$('t').value='';clearQR();add('me',esc(v));const x=v.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+  if(st.step==='nome'){if(v.length<3){bot('Pode me dizer seu nome completo?');return}confirmar(v);return}
+  if(/agend|marcar|consulta|horario disp/.test(x))agendar();
+  else if(/preco|valor|quanto|custa|convenio|plano/.test(x))precos();
+  else if(/endereco|onde|fica|horario|abre|fecha/.test(x))endereco();
+  else if(/atendente|humano|pessoa|recepcao/.test(x))humano();
+  else if(/^(oi|ola|bom dia|boa tarde|boa noite|e ai)/.test(x))menu('Oi! 😊 Sou a assistente virtual da Clínica Sorrir.');
+  else if(/clare/.test(x))dia('Clareamento a laser');
+  else if(/limpe/.test(x))dia('Limpeza e profilaxia');
+  else if(/aparelho|orto/.test(x))dia('Avaliação para aparelho');
+  else menu('Não entendi muito bem 😅 Escolhe uma opção abaixo:');
+});
+$('flow').addEventListener('click',e=>{const b=e.target.closest('[data-fl]');if(!b)return;const k=b.dataset.fl;
+  if(k==='ola')bot('Olá! 👋 Bem-vindo à *Clínica Sorrir*. Sou a assistente virtual e respondo na hora, a qualquer hora.');
+  if(k==='menu')menu();if(k==='ag')agendar();if(k==='pr')precos();if(k==='end')endereco();if(k==='hum')humano();
+  if(k==='lem')bot('🔔 *Lembrete*: sua consulta é amanhã às 10:00 na Clínica Sorrir. Confirma presença?',[['Confirmo ✅',()=>bot('Obrigada! Te esperamos 😊')],['Preciso remarcar',agendar]]);
+  if(k==='pes')bot('Como foi seu atendimento hoje? Sua opinião ajuda muito 💙',[['⭐⭐⭐⭐⭐ Excelente',()=>bot('Que bom! Obrigada pela avaliação.')],['⭐⭐⭐ Regular',()=>bot('Obrigada. A gerência vai entrar em contato para entender como melhorar.')]]);
+});
+$('conv').addEventListener('click',e=>{const r=e.target.closest('[data-cv]');if(!r)return;const c=CONV[+r.dataset.cv];const open=r.querySelector('.det');document.querySelectorAll('.det').forEach(d=>d.remove());if(open)return;
+  const d=document.createElement('div');d.className='det';d.innerHTML=`<b>Resumo da conversa:</b> ${esc(c.l)}.<br><small class="mut">Atendido ${c.t==='t-hum'?'pela recepção':'100% pelo robô'} · tempo de resposta 2 s</small><br><button class="tag t-hum" style="border:0;margin-top:6px;cursor:pointer;min-height:32px" data-take>Assumir conversa</button>`;r.appendChild(d);
+  d.querySelector('[data-take]').onclick=ev=>{ev.stopPropagation();c.t='t-hum';c.s='Recepção';panel()}});
+$('conv').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.dataset.cv!==undefined)e.target.click()});
+panel();
+bot('Olá! 👋 Bem-vindo à *Clínica Sorrir*. Sou a assistente virtual e respondo na hora, a qualquer hora.',null,500);
+setTimeout(()=>menu(),1500);
+}
+</script>
+</body>
+</html>

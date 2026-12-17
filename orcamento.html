@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>OrçaJá · MVP de orçamentos</title>
+<meta name="claude:search" content="Demo de um MVP para prestadores de serviço, como eletricistas, pintores e técnicos, criarem orçamentos profissionais pelo celular. Monta itens com modelos por profissão, mostra a prévia do documento, gera mensagem para WhatsApp e um link onde o cliente aprova.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--y:#FFD21F;--ink:#151515;--mut:#666;--bg:#F4F3EE;--line:#E2E0D8;--ok:#1F8A4C;--bad:#C0392B}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Archivo,system-ui,sans-serif;overflow-x:clip}
+button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer}
+header{background:var(--y);padding:14px clamp(14px,3vw,32px);display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.brand{font-weight:800;font-size:22px;display:flex;align-items:center;gap:8px}
+.brand i{width:32px;height:32px;background:var(--ink);color:var(--y);border-radius:8px;display:grid;place-items:center;font-style:normal;font-size:16px}
+header nav{display:flex;gap:6px}
+header nav button{border:2px solid var(--ink);background:transparent;border-radius:99px;padding:7px 14px;font-weight:700;min-height:40px}
+header nav button.on{background:var(--ink);color:var(--y)}
+main{max-width:1240px;margin:0 auto;padding:22px clamp(14px,3vw,32px)}
+h1{font-size:clamp(26px,3.4vw,38px);line-height:1.05;margin:0 0 4px}
+.sub{color:var(--mut);margin:0}
+.btn{border:0;background:var(--ink);color:#fff;border-radius:10px;padding:11px 16px;font-weight:700;min-height:44px}
+.btn.y{background:var(--y);color:var(--ink)}
+.btn.gh{background:#fff;color:var(--ink);border:1px solid var(--line)}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #f0b400;outline-offset:1px}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin:18px 0}
+.kpis small{color:var(--mut);font-weight:600}.kpis b{display:block;font-size:26px}
+.kb{text-align:left;font:inherit;color:inherit;cursor:pointer}.kb:hover{border-color:var(--ink)}
+.brand{cursor:pointer}
+.ol{display:flex;flex-direction:column;gap:10px}
+.oi{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px;text-align:left;width:100%}
+.oi:hover{border-color:var(--ink)}
+.st{font-size:12px;font-weight:800;border-radius:99px;padding:3px 10px}
+.s-rasc{background:#eee}.s-env{background:#FFF3C2}.s-apr{background:#D7F0E1;color:var(--ok)}.s-rec{background:#F7DCD8;color:var(--bad)}
+.seg{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.seg button{border:1px solid var(--line);background:#fff;border-radius:99px;padding:6px 12px;font-weight:600;min-height:38px}
+.seg button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.ed{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;align-items:start}
+form{display:flex;flex-direction:column;gap:12px}
+label{display:flex;flex-direction:column;gap:4px;font-weight:700;font-size:13px}
+input,select,textarea{border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:#fff;font-size:16px;min-height:44px;width:100%}
+.row{display:flex;gap:10px;flex-wrap:wrap}.row>*{flex:1}
+.items{display:flex;flex-direction:column;gap:8px}
+.it{display:grid;grid-template-columns:minmax(0,1fr) 70px 110px 44px;gap:6px}
+.it button{border:1px solid var(--line);background:#fff;border-radius:10px;font-weight:800}
+.tpl{display:flex;gap:6px;flex-wrap:wrap}
+.tpl button{border:1px dashed var(--ink);background:transparent;border-radius:99px;padding:6px 12px;font-weight:600;min-height:38px}
+/* documento */
+.doc{background:#fff;border-radius:6px;box-shadow:0 12px 40px #0002;padding:28px;font-size:14px;position:sticky;top:60px}
+.dh{display:flex;justify-content:space-between;gap:12px;border-bottom:3px solid var(--ink);padding-bottom:12px;margin-bottom:14px}
+.dh b{font-size:20px}
+.doc table{width:100%;border-collapse:collapse;margin:10px 0}
+.doc th,.doc td{padding:7px 4px;border-bottom:1px solid var(--line);text-align:left}
+.doc td.n,.doc th.n{text-align:right;white-space:nowrap}
+.dt{display:flex;justify-content:space-between;font-size:20px;font-weight:800;background:var(--y);padding:10px 12px;border-radius:6px}
+.wa{background:#E7F7EC;border:1px solid #c5e8d1;border-radius:12px;padding:12px;white-space:pre-wrap;font-size:14px}
+.cli{max-width:560px;margin:0 auto}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--ink);color:#fff;padding:12px 18px;border-radius:12px;font-weight:700;opacity:0;transition:.3s;pointer-events:none;z-index:9}
+.toast.on{opacity:1}
+@media(max-width:860px){.ed{grid-template-columns:1fr}.doc{position:static}}
+@media(max-width:480px){.it{grid-template-columns:minmax(0,1fr) 60px 90px 40px}.doc{padding:16px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header><button class="brand" data-v="list" style="border:0;background:none;padding:0"><i>OJ</i>OrçaJá</button><nav id="nav"></nav></header>
+<main id="main"></main>
+<div class="toast" id="toast"></div>
+<script src="cv.js"></script>
+<script>
+{
+const $=i=>document.getElementById(i);
+const fmt=v=>'R$ '+(+v||0).toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2});
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const ME={n:'Elétrica Silva',p:'Reginaldo Silva · Eletricista',tel:'(11) 98888-1234'};
+const TPL={'Eletricista':[['Troca de quadro de distribuição',1,650],['Disjuntor DIN 20A',6,32],['Ponto de tomada novo',4,120]],'Pintor':[['Pintura de parede (m²)',45,22],['Massa corrida e lixamento (m²)',45,12],['Tinta acrílica 18L',2,329.9]],'Encanador':[['Troca de registro',1,180],['Desentupimento de pia',1,150],['Material hidráulico',1,95]],'Ar-condicionado':[['Instalação split 12.000 BTUs',1,650],['Kit de instalação 3m',1,280],['Limpeza preventiva',1,180]]};
+const STL={rasc:['s-rasc','Rascunho'],env:['s-env','Aguardando cliente'],apr:['s-apr','Aprovado'],rec:['s-rec','Recusado']};
+let id=108;const d0=n=>{const d=new Date();d.setDate(d.getDate()-n);return +d};
+const O=[
+ {id:107,cli:'Mariana Costa',tel:'(11) 97777-0001',end:'Rua Bela Vista, 88',items:[['Troca de quadro de distribuição',1,650],['Disjuntor DIN 20A',8,32]],desc:0,prazo:'2 dias',st:'env',dt:d0(1)},
+ {id:106,cli:'Padaria Pão Nosso',tel:'(11) 96666-0002',end:'Av. Central, 1200',items:[['Ponto de tomada novo',6,120],['Iluminação LED (ponto)',10,85]],desc:5,prazo:'3 dias',st:'apr',dt:d0(3)},
+ {id:105,cli:'Condomínio Ipê',tel:'(11) 95555-0003',end:'Rua Ipê, 45',items:[['Revisão elétrica da garagem',1,1400]],desc:0,prazo:'1 dia',st:'apr',dt:d0(6)},
+ {id:104,cli:'Fernando Alves',tel:'(11) 94444-0004',end:'Rua do Sol, 9',items:[['Chuveiro: troca de resistência',1,90]],desc:0,prazo:'1 dia',st:'rec',dt:d0(9)},
+ {id:103,cli:'Clínica Sorriso',tel:'(11) 93333-0005',end:'Rua Aurora, 300',items:[['Ponto de tomada novo',3,120],['Disjuntor DIN 20A',3,32]],desc:0,prazo:'1 dia',st:'apr',dt:d0(12)}];
+let view='list',fil='todos',cur=null;
+const sub=o=>o.items.reduce((s,i)=>s+(+i[1]||0)*(+i[2]||0),0);
+const tot=o=>sub(o)*(1-(+o.desc||0)/100);
+function toast(t){const e=$('toast');e.textContent=t;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on'),2600)}
+function nav(){$('nav').innerHTML=[['list','Orçamentos'],['new','+ Novo']].map(([k,l])=>`<button class="${view===k||(view==='edit'&&k==='new')?'on':''}" data-v="${k}">${l}</button>`).join('')}
+function list(){
+  const L=O.filter(o=>fil==='todos'||o.st===fil);const apr=O.filter(o=>o.st==='apr');const decided=O.filter(o=>o.st==='apr'||o.st==='rec').length;
+  return `<h1>Olá, Reginaldo</h1><p class="sub">Seus orçamentos de dezembro.</p>
+  <div class="kpis"><button class="card kb" data-f="apr"><small>Aprovados no mês</small><b>${fmt(apr.reduce((s,o)=>s+tot(o),0))}</b></button><button class="card kb" data-f="env"><small>Aguardando resposta</small><b>${O.filter(o=>o.st==='env').length}</b></button><button class="card kb" data-f="rec"><small>Taxa de aprovação</small><b>${decided?Math.round(apr.length/decided*100):0}%</b></button></div>
+  <div class="seg">${[['todos','Todos'],['env','Aguardando'],['apr','Aprovados'],['rasc','Rascunhos'],['rec','Recusados']].map(([k,l])=>`<button class="${fil===k?'on':''}" data-f="${k}">${l}</button>`).join('')}</div>
+  <div class="ol">${L.map(o=>`<button class="oi" data-open="${o.id}"><div><b>#${o.id} · ${esc(o.cli)}</b><br><small class="sub">${esc(o.items[0]?.[0]||'Sem itens')}${o.items.length>1?' + '+(o.items.length-1)+(o.items.length>2?' itens':' item'):''} · ${new Date(o.dt).toLocaleDateString('pt-BR')}</small></div><div style="text-align:right"><b>${fmt(tot(o))}</b><br><span class="st ${STL[o.st][0]}">${STL[o.st][1]}</span></div></button>`).join('')||'<p class="sub">Nenhum orçamento aqui.</p>'}</div>`;
+}
+function docHTML(o){
+  const val=new Date(o.dt);val.setDate(val.getDate()+15);
+  return `<div class="dh"><div><b>${ME.n}</b><br><small class="sub">${ME.p}<br>${ME.tel}</small></div><div style="text-align:right"><b>Orçamento #${o.id}</b><br><small class="sub">${new Date(o.dt).toLocaleDateString('pt-BR')}<br>válido até ${val.toLocaleDateString('pt-BR')}</small></div></div>
+  <div><small class="sub">Cliente</small><br><b>${esc(o.cli)||'Nome do cliente'}</b><br><small>${esc(o.end)}</small></div>
+  <table><thead><tr><th>Serviço / material</th><th class="n">Qtd</th><th class="n">Valor</th></tr></thead><tbody>${o.items.filter(i=>i[0]).map(i=>`<tr><td>${esc(i[0])}</td><td class="n">${+i[1]||0}</td><td class="n">${fmt((+i[1]||0)*(+i[2]||0))}</td></tr>`).join('')}</tbody></table>
+  ${+o.desc?`<div style="display:flex;justify-content:space-between"><span>Subtotal</span><span>${fmt(sub(o))}</span></div><div style="display:flex;justify-content:space-between;margin-bottom:8px"><span>Desconto (${+o.desc}%)</span><span>− ${fmt(sub(o)-tot(o))}</span></div>`:''}
+  <div class="dt"><span>Total</span><span>${fmt(tot(o))}</span></div>
+  <p style="font-size:13px" class="sub">Prazo de execução: ${esc(o.prazo)}. Pagamento: 50% na aprovação e 50% na entrega, por Pix ou cartão.</p>`;
+}
+function waText(o){return `Olá, ${o.cli.split(' ')[0]}! Segue o orçamento #${o.id} da ${ME.n}:\n\n${o.items.filter(i=>i[0]).map(i=>`• ${i[1]}× ${i[0]}`).join('\n')}\n\nTotal: ${fmt(tot(o))}\nPrazo: ${o.prazo}\n\nPara ver e aprovar: orcaja.app/o/${o.id}`}
+function edit(){
+  const o=cur;
+  return `<div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;align-items:end;margin-bottom:16px"><div><h1>Orçamento #${o.id}</h1><p class="sub"><span class="st ${STL[o.st][0]}">${STL[o.st][1]}</span> · a prévia ao lado atualiza enquanto você digita</p></div><div class="row" style="flex:none"><button class="btn gh" data-v="list">Voltar</button><button class="btn gh" data-a="client">Ver como cliente</button><button class="btn y" data-a="send">Enviar no WhatsApp</button></div></div>
+  <div class="ed"><form class="card" id="f">
+  <div class="row"><label>Cliente<input id="cli" value="${esc(o.cli)}" placeholder="Nome ou empresa"></label><label>WhatsApp<input id="tel" value="${esc(o.tel)}" inputmode="tel" placeholder="(11) 90000-0000"></label></div>
+  <label>Endereço da obra<input id="end" value="${esc(o.end)}"></label>
+  <div><b style="font-size:13px">Modelos rápidos</b><div class="tpl" style="margin-top:6px">${Object.keys(TPL).map(k=>`<button type="button" data-tpl="${k}">${k}</button>`).join('')}</div></div>
+  <div class="items" id="items">${o.items.map((i,k)=>`<div class="it"><input data-k="${k}" data-c="0" value="${esc(i[0])}" placeholder="Descrição" aria-label="Descrição do item ${k+1}"><input data-k="${k}" data-c="1" type="number" min="0" value="${i[1]}" aria-label="Quantidade"><input data-k="${k}" data-c="2" type="number" min="0" step="0.01" value="${i[2]}" aria-label="Valor unitário"><button type="button" data-rm="${k}" aria-label="Remover item">×</button></div>`).join('')}</div>
+  <button type="button" class="btn gh" data-a="add">+ Adicionar item</button>
+  <div class="row"><label>Desconto (%)<input id="desc" type="number" min="0" max="50" value="${o.desc}"></label><label>Prazo<select id="prazo">${['1 dia','2 dias','3 dias','1 semana','15 dias'].map(p=>`<option ${p===o.prazo?'selected':''}>${p}</option>`).join('')}</select></label></div>
+  </form><div class="doc" id="doc">${docHTML(o)}</div></div>`;
+}
+function client(){
+  const o=cur;
+  return `<div class="cli"><p class="sub" style="text-align:center;margin-bottom:10px">Visão do cliente · orcaja.app/o/${o.id}</p><div class="doc" style="position:static">${docHTML(o)}
+  ${o.st==='apr'?'<p class="st s-apr" style="display:block;text-align:center;font-size:15px;padding:10px">Orçamento aprovado. O prestador já foi avisado.</p>':o.st==='rec'?'<p class="st s-rec" style="display:block;text-align:center;font-size:15px;padding:10px">Orçamento recusado.</p>':`<div class="row" style="margin-top:14px"><button class="btn" data-a="approve" style="background:var(--ok)">Aprovar orçamento</button><button class="btn gh" data-a="reject">Recusar</button></div>`}</div>
+  <button class="btn gh" data-a="backedit" style="margin-top:14px;width:100%">Voltar para o modo prestador</button></div>`;
+}
+function render(){nav();$('main').innerHTML={list,edit,client}[view]();}
+function refreshDoc(){$('doc').innerHTML=docHTML(cur)}
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const D=b.dataset;
+  if(D.v==='list'){view='list';render()}
+  if(D.v==='new'){cur={id:id++,cli:'',tel:'',end:'',items:[['',1,0]],desc:0,prazo:'2 dias',st:'rasc',dt:Date.now()};O.unshift(cur);view='edit';render()}
+  if(D.f){fil=D.f;render()}
+  if(D.open){cur=O.find(o=>o.id==D.open);view='edit';render()}
+  if(D.tpl){const blank=cur.items.length===1&&!cur.items[0][0];cur.items=(blank?[]:cur.items).concat(TPL[D.tpl].map(i=>[...i]));render();toast('Modelo '+D.tpl+' adicionado')}
+  if(D.a==='add'){cur.items.push(['',1,0]);render();const L=document.querySelectorAll('[data-c="0"]');L[L.length-1].focus()}
+  if(D.rm){cur.items.splice(+D.rm,1);if(!cur.items.length)cur.items.push(['',1,0]);render()}
+  if(D.a==='send'){if(!cur.cli){toast('Preencha o nome do cliente');$('cli').focus();return}if(cur.st==='rasc')cur.st='env';
+    $('doc').innerHTML=`<b>Mensagem pronta para o WhatsApp</b><div class="wa" style="margin:10px 0">${esc(waText(cur))}</div><div class="row"><button class="btn y" data-a="copy">Copiar mensagem</button><button class="btn gh" data-a="prev">Ver prévia</button></div><p class="sub" style="font-size:13px;margin-top:8px">Na versão real, abre o WhatsApp com a mensagem e o PDF.</p>`}
+  if(D.a==='copy'){try{navigator.clipboard.writeText(waText(cur)).then(()=>toast('Mensagem copiada'),()=>toast('Selecione e copie o texto'))}catch(_){toast('Selecione e copie o texto')}}
+  if(D.a==='prev')refreshDoc();
+  if(D.a==='client'){if(cur.st==='rasc')cur.st='env';view='client';render()}
+  if(D.a==='approve'){cur.st='apr';render();toast('Aprovado! Reginaldo recebeu uma notificação')}
+  if(D.a==='reject'){cur.st='rec';render()}
+  if(D.a==='backedit'){view='edit';render()}
+});
+document.addEventListener('input',e=>{if(view!=='edit')return;const t=e.target;
+  if(t.dataset.k!==undefined){cur.items[+t.dataset.k][+t.dataset.c]=t.dataset.c==='0'?t.value:t.value}
+  else if(['cli','tel','end','desc','prazo'].includes(t.id))cur[t.id]=t.value;
+  refreshDoc()});
+document.addEventListener('change',e=>{if(e.target.id==='prazo'){cur.prazo=e.target.value;refreshDoc()}});
+document.addEventListener('submit',e=>e.preventDefault());
+render();
+}
+</script>
+</body>
+</html>

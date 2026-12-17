@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Casa Forte · Sistema de gestão</title>
+<meta name="claude:search" content="Demo de um sistema web de gestão para pequena empresa que trocou a planilha por um sistema sob medida. Importa a planilha, mostra painel de vendas, controle de estoque com alerta de reposição, registro de vendas e contas a pagar e receber.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#F2F4F7;--card:#fff;--ink:#14213D;--mut:#5D6B82;--line:#DDE2EA;--acc:#0B8A9A;--acc2:#DDF3F5;--warn:#D9822B;--bad:#C2403A;--ok:#2B8A57}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 "IBM Plex Sans",system-ui,sans-serif;overflow-x:clip}
+button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer}
+header{background:var(--ink);color:#fff;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;padding:12px clamp(14px,3vw,32px)}
+.brand{display:flex;gap:10px;align-items:center;font-weight:700;font-size:18px}
+.brand i{width:32px;height:32px;border-radius:8px;background:var(--acc);display:grid;place-items:center;font-style:normal}
+header nav{display:flex;gap:4px;flex-wrap:wrap}
+header nav button{border:0;background:none;color:#C9D3E3;padding:9px 14px;border-radius:8px;font-weight:600;min-height:40px}
+header nav button.on{background:#ffffff1a;color:#fff}
+main{max-width:1240px;margin:0 auto;padding:22px clamp(14px,3vw,32px);display:flex;flex-direction:column;gap:16px}
+h1{margin:0;font-size:clamp(24px,3vw,32px);line-height:1.1}
+.sub{color:var(--mut);margin:4px 0 0}
+.top{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;align-items:end}
+.btn{border:0;border-radius:8px;background:var(--acc);color:#fff;padding:10px 16px;font-weight:600;min-height:42px}
+.btn.gh{background:#fff;color:var(--ink);border:1px solid var(--line)}
+.btn:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #7fd3dc;outline-offset:1px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}
+.kpi.b{text-align:left;font:inherit;color:inherit;cursor:pointer}.kpi.b:hover{border-color:var(--acc)}.top5{display:block;width:100%;border:0;background:none;text-align:left;padding:6px 0;margin-top:6px;font:inherit;color:inherit;border-radius:6px}.top5:hover span{color:var(--acc);text-decoration:underline}
+.kpi small{color:var(--mut);font-weight:600}.kpi b{display:block;font-size:26px;line-height:1.2}
+.kpi em{font-style:normal;font-size:13px;font-weight:600}
+.up{color:var(--ok)}.dn{color:var(--bad)}
+.two{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:16px}
+table{width:100%;border-collapse:collapse}
+th,td{text-align:left;padding:9px 8px;border-bottom:1px solid var(--line)}
+th{font-size:13px;color:var(--mut);font-weight:600}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+.scroll{overflow-x:auto}
+.tag{display:inline-block;font-size:12px;font-weight:700;border-radius:6px;padding:2px 8px}
+.t-low{background:#FCEBDD;color:var(--warn)}.t-out{background:#F8DEDC;color:var(--bad)}.t-ok{background:#DFF1E6;color:var(--ok)}
+input,select,textarea{border:1px solid var(--line);border-radius:8px;padding:9px 11px;background:#fff;font-size:16px;min-height:42px}
+.qin{width:80px;text-align:right}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.filters input{flex:1;min-width:180px}
+.seg{display:flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.seg button{border:0;background:#fff;padding:8px 12px;font-weight:600;min-height:40px}
+.seg button.on{background:var(--ink);color:#fff}
+svg text{font:12px "IBM Plex Sans",sans-serif;fill:var(--mut)}
+/* import */
+.imp{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+textarea{width:100%;font:13px/1.5 ui-monospace,Menlo,monospace;min-height:300px;resize:vertical;background:#FBFCFD}
+.xl{font:13px ui-monospace,Menlo,monospace;border-collapse:collapse;width:100%}
+.xl td,.xl th{border:1px solid #cfd6df;padding:3px 6px;white-space:nowrap}
+.xl th{background:#EEF1F5;color:var(--mut)}
+.prog{height:8px;background:var(--line);border-radius:6px;overflow:hidden}.prog i{display:block;height:100%;background:var(--acc);width:0;transition:width .25s}
+.alert{display:flex;gap:10px;align-items:center;background:#FFF5EA;border:1px solid #F3D3B0;border-radius:10px;padding:10px 12px}
+.list>div{display:flex;justify-content:space-between;gap:10px;padding:9px 0;border-bottom:1px solid var(--line);align-items:center}
+.toast{position:fixed;bottom:20px;right:20px;background:var(--ink);color:#fff;padding:12px 16px;border-radius:10px;font-weight:600;opacity:0;transition:.3s;pointer-events:none;z-index:9}
+.toast.on{opacity:1}
+@media(max-width:860px){.two,.imp{grid-template-columns:1fr}}
+@media(max-width:600px){table{font-size:13px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header><div class="brand"><i>CF</i>Casa Forte · Gestão</div><nav id="nav"></nav></header>
+<main id="main"></main>
+<div class="toast" id="toast"></div>
+<script src="cv.js"></script>
+<script>
+{
+const CSV=`produto;categoria;estoque;minimo;custo;preco
+Cimento CP-II 50kg;Básico;84;40;32.50;41.90
+Areia média (m³);Básico;12;8;95.00;139.00
+Tijolo baiano (milheiro);Básico;6;5;720.00;980.00
+Argamassa AC-II 20kg;Básico;31;25;18.90;27.50
+Tinta acrílica 18L branca;Pintura;9;10;210.00;329.90
+Rolo de lã 23cm;Pintura;22;10;14.00;24.90
+Massa corrida 25kg;Pintura;4;8;58.00;89.90
+Fio flexível 2,5mm (100m);Elétrica;15;6;145.00;219.00
+Disjuntor 20A;Elétrica;48;20;9.80;18.50
+Tomada 10A;Elétrica;0;15;6.20;12.90
+Tubo PVC 100mm (6m);Hidráulica;18;10;68.00;99.90
+Registro de gaveta 3/4;Hidráulica;7;6;39.00;64.90
+Caixa d'água 1000L;Hidráulica;3;2;380.00;529.00
+Porcelanato 60x60 (m²);Revestimento;140;60;49.00;79.90
+Rejunte 1kg;Revestimento;26;20;6.50;12.90`;
+const $=i=>document.getElementById(i);
+const fmt=v=>'R$ '+v.toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2});
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let P=[],SALES=[],BILLS=[],view='import',q='',fil='todos',sid=1;
+function toast(t){const e=$('toast');e.textContent=t;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on'),2600)}
+function parse(txt){return txt.trim().split(/\n/).slice(1).map((l,i)=>{const c=l.split(l.includes(';')?';':l.includes('\t')?'\t':',');return{id:i+1,n:c[0].trim(),cat:(c[1]||'Geral').trim(),q:+c[2]||0,min:+c[3]||0,cost:+String(c[4]).replace(',','.')||0,price:+String(c[5]).replace(',','.')||0}}).filter(p=>p.n)}
+function seed(){
+  SALES=[];const today=new Date();today.setHours(12,0,0,0);
+  for(let d=29;d>=0;d--){const dt=new Date(today);dt.setDate(dt.getDate()-d);if(dt.getDay()===0)continue;const n=3+((d*7)%5)+(d<15?3:0);for(let k=0;k<n;k++){const p=P[(d*3+k*5)%P.length];const qn=1+((d+k)%4);SALES.push({id:sid++,dt:+dt,pid:p.id,q:qn,v:p.price*qn,c:p.cost*qn,cli:['Balcão','Construtora Viga','Sr. Antônio','Obra Jd. Sul','Pinturas Lima'][(d+k)%5]})}}
+  const b=(o,n,v,t)=>{const d=new Date();d.setDate(d.getDate()+o);return{id:sid++,n,v,t,due:+d,paid:o<-3}};
+  BILLS=[b(-8,'Votorantim Cimentos',4200,'pagar'),b(-2,'Aluguel do galpão',3800,'pagar'),b(3,'Tintas Coral (boleto 2/3)',2650,'pagar'),b(6,'Energia elétrica',612.4,'pagar'),b(-1,'Construtora Viga (30 dias)',5480,'receber'),b(4,'Obra Jd. Sul (cheque)',1970,'receber'),b(12,'Pinturas Lima',860,'receber')];
+}
+const status=p=>p.q===0?['t-out','Sem estoque']:p.q<p.min?['t-low','Repor']:['t-ok','OK'];
+const NAV=[['import','Importar planilha'],['dash','Painel'],['stock','Estoque'],['sale','Nova venda'],['fin','Financeiro']];
+function nav(){$('nav').innerHTML=NAV.map(([k,l])=>`<button class="${view===k?'on':''}" data-v="${k}" ${!P.length&&k!=='import'?'disabled style="opacity:.4"':''}>${l}</button>`).join('')}
+function imp(){
+  return `<div class="top"><div><h1>Da planilha ao sistema</h1><p class="sub">Esta é a planilha que a loja usava. Cole a sua (separada por ; ou tab) ou use a de exemplo e clique em transformar.</p></div></div>
+  <div class="imp"><div class="card"><b>Planilha atual</b><p class="sub" style="margin-bottom:8px">produto; categoria; estoque; mínimo; custo; preço</p><textarea id="csv" spellcheck="false" aria-label="Conteúdo da planilha">${esc(CSV)}</textarea></div>
+  <div class="card" style="display:flex;flex-direction:column;gap:12px"><b>O que o sistema faz com ela</b><div class="list"><div><span>Cadastra produtos e categorias</span><span class="tag t-ok">automático</span></div><div><span>Calcula margem de lucro por item</span><span class="tag t-ok">automático</span></div><div><span>Avisa o que precisa repor</span><span class="tag t-ok">automático</span></div><div><span>Baixa estoque a cada venda</span><span class="tag t-ok">automático</span></div><div><span>Painel de vendas e contas do mês</span><span class="tag t-ok">automático</span></div></div>
+  <div class="prog"><i id="pg"></i></div><p class="sub" id="pgt" style="margin:0">Pronto para importar.</p><button class="btn" data-a="go">Transformar em sistema</button></div></div>`;
+}
+function dash(){
+  const now=Date.now(),D=864e5,m=SALES.filter(s=>s.dt>now-30*D),pm=m.filter(s=>s.dt>now-15*D),pp=m.filter(s=>s.dt<=now-15*D);
+  const fat=m.reduce((s,x)=>s+x.v,0),luc=m.reduce((s,x)=>s+x.v-x.c,0);
+  const a=pm.reduce((s,x)=>s+x.v,0),b=pp.reduce((s,x)=>s+x.v,0),ch=b?(a-b)/b*100:0;
+  const low=P.filter(p=>p.q<p.min);const rec=BILLS.filter(x=>x.t==='receber'&&!x.paid).reduce((s,x)=>s+x.v,0);
+  const top={};m.forEach(s=>top[s.pid]=(top[s.pid]||0)+s.v);const T=Object.entries(top).sort((x,y)=>y[1]-x[1]).slice(0,5);const tm=T.length?T[0][1]:1;
+  return `<div class="top"><div><h1>Vendas ${ch>=0?'subiram':'caíram'} ${Math.abs(ch).toFixed(0)}% na última quinzena</h1><p class="sub">Últimos 30 dias · dados da planilha importada + vendas lançadas</p></div><button class="btn gh" data-a="rep">Relatório em PDF</button></div>
+  <div class="kpis"><button class="card kpi b" data-v="sale"><small>Faturamento (30 dias)</small><b>${fmt(fat)}</b><em class="${ch>=0?'up':'dn'}">${ch>=0?'▲':'▼'} ${Math.abs(ch).toFixed(1)}% vs. quinzena anterior</em></button><button class="card kpi b" data-v="stock"><small>Lucro bruto</small><b>${fmt(luc)}</b><em>margem de ${(fat?luc/fat*100:0).toFixed(0)}%</em></button><button class="card kpi b" data-v="fin"><small>A receber</small><b>${fmt(rec)}</b><em>${BILLS.filter(x=>x.t==='receber'&&!x.paid).length} contas em aberto</em></button><button class="card kpi b" data-v="stock" data-lowf="1"><small>Itens para repor</small><b class="${low.length?'dn':''}">${low.length}</b><em>${low.length?'veja no estoque':'estoque em dia'}</em></button></div>
+  ${low.length?`<div class="alert"><b>Repor:</b><span>${low.map(p=>esc(p.n)).join(', ')}</span><button class="btn gh" data-v="stock" style="margin-left:auto">Ver estoque</button></div>`:''}
+  <div class="two"><div class="card"><b>Faturamento por dia</b><svg id="ch" width="100%" height="240" role="img" aria-label="Gráfico de faturamento diário"></svg></div>
+  <div class="card"><b>Mais vendidos</b>${T.map(([id,v])=>{const p=P.find(x=>x.id==id);return `<button class="top5" data-find="${esc(p.n)}"><div style="display:flex;justify-content:space-between;gap:8px;font-size:14px"><span>${esc(p.n)}</span><b>${fmt(v)}</b></div><div style="height:8px;background:var(--acc2);border-radius:4px;margin-top:4px"><div style="height:100%;width:${v/tm*100}%;background:var(--acc);border-radius:4px"></div></div></button>`}).join('')}</div></div>
+  <div class="card"><b>Últimas vendas</b><div class="scroll"><table><thead><tr><th>Data</th><th>Cliente</th><th>Produto</th><th class="n">Qtd</th><th class="n">Valor</th></tr></thead><tbody>${SALES.slice(-6).reverse().map(s=>`<tr><td>${new Date(s.dt).toLocaleDateString('pt-BR')}</td><td>${esc(s.cli)}</td><td>${esc(P.find(p=>p.id===s.pid).n)}</td><td class="n">${s.q}</td><td class="n">${fmt(s.v)}</td></tr>`).join('')}</tbody></table></div></div>`;
+}
+function draw(){
+  const svg=$('ch');if(!svg)return;const W=svg.clientWidth,H=240,pl=50,pb=24;const D=864e5;const days=[];const t0=new Date();t0.setHours(0,0,0,0);
+  for(let i=29;i>=0;i--){const d=+t0-i*D;days.push({d,v:SALES.filter(s=>s.dt>=d&&s.dt<d+D).reduce((a,s)=>a+s.v,0)})}
+  const mx=Math.max(...days.map(d=>d.v),1)*1.1,bw=(W-pl)/days.length;
+  let g='';for(let k=0;k<=3;k++){const y=10+(H-pb-10)*(1-k/3);g+=`<line x1="${pl}" x2="${W}" y1="${y}" y2="${y}" stroke="#E7EBF0"/><text x="${pl-6}" y="${y+4}" text-anchor="end">${(mx*k/3/1000).toFixed(1)}k</text>`}
+  days.forEach((d,i)=>{const h=(H-pb-10)*d.v/mx;g+=`<rect x="${pl+i*bw+bw*.15}" y="${H-pb-h}" width="${bw*.7}" height="${h}" rx="2" fill="${i===29?'#14213D':'#0B8A9A'}"><title>${new Date(d.d).toLocaleDateString('pt-BR')}: ${fmt(d.v)}</title></rect>`;if(i%7===1||i===29)g+=`<text x="${pl+i*bw+bw/2}" y="${H-6}" text-anchor="middle">${i===29?'hoje':new Date(d.d).toLocaleDateString('pt-BR',{day:'2-digit',month:'2-digit'})}</text>`});
+  svg.innerHTML=g;
+}
+const ro=new ResizeObserver(draw);
+function stock(){
+  const L=P.filter(p=>p.n.toLowerCase().includes(q.toLowerCase())&&(fil==='todos'||(fil==='repor'&&p.q<p.min)));
+  const val=P.reduce((s,p)=>s+p.q*p.cost,0);
+  return `<div class="top"><div><h1>Estoque</h1><p class="sub">${P.length} produtos · ${fmt(val)} parados em estoque (preço de custo). Edite a quantidade direto na tabela.</p></div><button class="btn" data-a="newp">Novo produto</button></div>
+  <div class="card"><div class="filters"><input id="q" placeholder="Buscar produto" value="${esc(q)}" aria-label="Buscar produto"><div class="seg">${[['todos','Todos'],['repor','Só repor']].map(([k,l])=>`<button class="${fil===k?'on':''}" data-f="${k}">${l}</button>`).join('')}</div></div>
+  <div class="scroll"><table><thead><tr><th>Produto</th><th>Categoria</th><th class="n">Estoque</th><th class="n">Mínimo</th><th class="n">Preço</th><th class="n">Margem</th><th>Situação</th></tr></thead><tbody id="tb">${L.map(p=>{const[c,l]=status(p);return `<tr><td><b>${esc(p.n)}</b></td><td>${esc(p.cat)}</td><td class="n"><input class="qin" type="number" min="0" value="${p.q}" data-q="${p.id}" aria-label="Estoque de ${esc(p.n)}"></td><td class="n">${p.min}</td><td class="n">${fmt(p.price)}</td><td class="n">${(p.price?(p.price-p.cost)/p.price*100:0).toFixed(0)}%</td><td><span class="tag ${c}">${l}</span></td></tr>`}).join('')||'<tr><td colspan="7">Nada encontrado.</td></tr>'}</tbody></table></div></div>
+  <form class="card" id="np" hidden style="display:none"></form>`;
+}
+function sale(){
+  return `<div class="top"><div><h1>Nova venda</h1><p class="sub">Lance a venda e o estoque baixa sozinho. Sem digitar duas vezes.</p></div></div>
+  <div class="two"><form class="card" id="sf" style="display:flex;flex-direction:column;gap:12px"><label style="display:flex;flex-direction:column;gap:4px;font-weight:600">Produto<select id="sp">${P.map(p=>`<option value="${p.id}" ${p.q?'':'disabled'}>${esc(p.n)} · ${fmt(p.price)} · ${p.q} em estoque</option>`).join('')}</select></label>
+  <div style="display:flex;gap:12px;flex-wrap:wrap"><label style="display:flex;flex-direction:column;gap:4px;font-weight:600;flex:1">Quantidade<input id="sq" type="number" min="1" value="1"></label><label style="display:flex;flex-direction:column;gap:4px;font-weight:600;flex:2">Cliente<input id="sc" value="Balcão"></label></div>
+  <div class="card" style="background:var(--acc2);border:0"><span class="sub" style="margin:0">Total da venda</span><b id="st" style="display:block;font-size:28px"></b></div><button class="btn">Registrar venda</button></form>
+  <div class="card"><b>Vendas de hoje</b><div class="list" id="today"></div></div></div>`;
+}
+function fin(){
+  const op=t=>BILLS.filter(b=>b.t===t);const tot=t=>op(t).filter(b=>!b.paid).reduce((s,b)=>s+b.v,0);
+  const row=b=>{const late=!b.paid&&b.due<Date.now()-864e5;return `<div><div><b>${esc(b.n)}</b><br><small class="sub">vence ${new Date(b.due).toLocaleDateString('pt-BR')} ${late?'<span class="tag t-out">atrasada</span>':''}</small></div><div style="display:flex;gap:10px;align-items:center"><b>${fmt(b.v)}</b><button class="btn ${b.paid?'gh':''}" data-pay="${b.id}">${b.paid?(b.t==='pagar'?'Pago':'Recebido')+' ✓':(b.t==='pagar'?'Pagar':'Receber')}</button></div></div>`};
+  return `<div class="top"><div><h1>Saldo previsto: ${fmt(tot('receber')-tot('pagar'))}</h1><p class="sub">Contas a receber menos contas a pagar em aberto.</p></div></div>
+  <div class="two" style="grid-template-columns:minmax(0,1fr) minmax(0,1fr)"><div class="card"><b>A receber · ${fmt(tot('receber'))}</b><div class="list">${op('receber').map(row).join('')}</div></div><div class="card"><b>A pagar · ${fmt(tot('pagar'))}</b><div class="list">${op('pagar').map(row).join('')}</div></div></div>`;
+}
+function render(){nav();$('main').innerHTML={import:imp,dash,stock,sale,fin}[view]();
+  if(view==='dash'){ro.disconnect();ro.observe($('ch'))}
+  if(view==='stock'){const i=$('q');i.oninput=()=>{q=i.value;const p=i.selectionStart;render();$('q').focus();$('q').setSelectionRange(p,p)}}
+  if(view==='sale'){const up=()=>{const p=P.find(x=>x.id==$('sp').value);$('st').textContent=fmt((p?p.price:0)*(+$('sq').value||0))};$('sp').onchange=up;$('sq').oninput=up;up();todayList()}
+}
+function todayList(){const t=new Date();t.setHours(0,0,0,0);const L=SALES.filter(s=>s.dt>=+t).reverse();$('today').innerHTML=L.map(s=>`<div><span>${s.q}× ${esc(P.find(p=>p.id===s.pid).n)}<br><small class="sub">${esc(s.cli)}</small></span><b>${fmt(s.v)}</b></div>`).join('')||'<p class="sub">Nenhuma venda ainda hoje.</p>'}
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const D=b.dataset;
+  if(D.find){q=D.find;fil='todos';view='stock';render();scrollTo(0,0);return}
+  if(D.v&&!b.disabled){if(D.lowf)fil='repor';view=D.v;render();scrollTo(0,0)}
+  if(D.a==='go'){const txt=$('csv').value;const parsed=parse(txt);if(!parsed.length){toast('Não achei linhas na planilha');return}
+    b.disabled=true;let k=0;const msgs=['Lendo linhas…','Criando cadastro de produtos…','Calculando margens…','Montando painel…','Pronto!'];
+    const it=setInterval(()=>{k++;$('pg').style.width=k*25+'%';$('pgt').textContent=msgs[k];if(k>=4){clearInterval(it);P=parsed;seed();setTimeout(()=>{view='dash';render();toast(P.length+' produtos importados')},400)}},450)}
+  if(D.a==='rep')toast('Relatório gerado (na versão real, baixa em PDF e Excel)');
+  if(D.f){fil=D.f;render()}
+  if(D.a==='newp'){const f=$('np');f.hidden=false;f.style.display='flex';f.style.cssText='display:flex;gap:10px;flex-wrap:wrap;align-items:end';f.innerHTML=`<input id="nn" required placeholder="Nome do produto" style="flex:2"><input id="nc" placeholder="Categoria" style="flex:1"><input id="nq" type="number" placeholder="Estoque" style="width:100px"><input id="np2" type="number" step="0.01" placeholder="Preço" style="width:110px"><button class="btn">Salvar</button>`;$('nn').focus()}
+  if(D.pay){const x=BILLS.find(y=>y.id==D.pay);x.paid=!x.paid;render();toast(x.paid?'Baixa registrada':'Baixa desfeita')}
+});
+document.addEventListener('change',e=>{if(e.target.dataset.q){const p=P.find(x=>x.id==e.target.dataset.q);p.q=Math.max(0,+e.target.value||0);render();toast('Estoque de '+p.n+' atualizado')}});
+document.addEventListener('submit',e=>{e.preventDefault();
+  if(e.target.id==='sf'){const p=P.find(x=>x.id==$('sp').value);const qn=+$('sq').value;if(!p||qn<1)return;if(qn>p.q){toast('Só tem '+p.q+' em estoque');return}
+    p.q-=qn;SALES.push({id:sid++,dt:Date.now(),pid:p.id,q:qn,v:p.price*qn,c:p.cost*qn,cli:$('sc').value||'Balcão'});render();toast('Venda registrada. Estoque de '+p.n+': '+p.q+(p.q<p.min?' (repor!)':''))}
+  if(e.target.id==='np'){P.push({id:P.length+100,n:$('nn').value.trim(),cat:$('nc').value.trim()||'Geral',q:+$('nq').value||0,min:5,cost:(+$('np2').value||0)*.65,price:+$('np2').value||0});render();toast('Produto cadastrado')}
+});
+if(document.documentElement.classList.contains('pv')){P=parse(CSV);seed();view='dash'}
+render();
+}
+</script>
+</body>
+</html>
