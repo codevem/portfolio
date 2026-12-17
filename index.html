@@ -77,13 +77,13 @@ button{font:inherit;color:inherit;cursor:pointer}
 .mesa{background:var(--marinho);border-radius:32px;padding:clamp(10px,1.2vw,14px);color:#fff;box-shadow:0 40px 80px -40px #0f172966}
 .abas{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;list-style:none;margin:0 0 clamp(10px,1.2vw,14px);padding:0}
 .abas button{all:unset;box-sizing:border-box;width:100%;height:100%;display:flex;flex-direction:column;gap:12px;padding:14px 14px 16px;border-radius:18px;cursor:pointer;color:var(--mudo-esc);transition:background-color .2s,color .2s}
-.abas button:hover{background:#ffffff0d}
+@media (hover:hover){.abas button:hover{background:#ffffff0d}}
 .abas button:focus-visible{outline:3px solid var(--lima);outline-offset:-3px}
 .abas .ic{width:36px;height:36px;border-radius:11px;display:grid;place-items:center;background:#ffffff12;color:#fff;transition:background-color .2s,color .2s}
 .abas .ic svg{width:20px;height:20px}
 .abas b{font:600 16.5px/1.2 var(--display);letter-spacing:-.01em;color:#fff}
 .abas small{font-size:13px;line-height:1.35}
-.abas [aria-selected=true]{background:var(--branco);color:var(--mudo)}
+.abas [aria-selected=true],.abas [aria-selected=true]:hover{background:var(--branco);color:var(--mudo)}
 .abas [aria-selected=true] b{color:var(--marinho)}
 .abas [aria-selected=true] .ic{background:var(--azul);color:#fff}
 
@@ -285,6 +285,16 @@ footer nav{display:flex;gap:22px;flex-wrap:wrap}
   .plan{font-size:11.5px}.plan .esc-m{display:none}
   .dores button{text-align:left}
   .dores button em{display:none}
+}
+@media (max-width:640px){
+  .abas{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;overflow:visible}
+  .abas li{min-width:0}
+  .abas button{flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:6px;padding:10px 4px 9px;border-radius:14px;-webkit-tap-highlight-color:transparent}
+  .abas .ic{width:32px;height:32px;border-radius:10px}
+  .abas b{white-space:normal;font-size:13.5px;line-height:1.15}
+  footer{padding:32px 0 40px}
+  footer .w{flex-direction:column;justify-content:center;text-align:center;gap:14px}
+  footer nav{justify-content:center}
 }
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important;animation:none!important}}
 </style>
