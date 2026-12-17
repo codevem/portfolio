@@ -3,247 +3,345 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>codevem · Portfólio</title>
-<meta name="description" content="Fábrica de software: SaaS, apps de celular, sistemas web, MVPs, lojas online e automação no WhatsApp. Veja 6 projetos funcionando.">
+<title>codevem · fábrica de software</title>
+<meta name="claude:search" content="Novo portfólio da codevem, fábrica de software brasileira. Na abertura, a pessoa escolhe um tipo de negócio numa faixa azul e testa ao vivo, ao lado, o sistema demonstrativo correspondente: agendamento, app de delivery, gestão, MVP de orçamentos, loja online e atendimento automático. Depois vêm serviços, processo e um formulário de orçamento.">
+<meta name="description" content="Fábrica de software para pequenas e médias empresas: sistemas web, apps, SaaS e MVPs. Escolha um negócio e teste o sistema funcionando.">
 <meta property="og:title" content="codevem · fábrica de software">
-<meta property="og:description" content="SaaS, apps, sistemas web e MVPs para pequenas e médias empresas. Abra e teste 6 projetos funcionando.">
+<meta property="og:description" content="Escolha um negócio e teste o sistema que a codevem faria para ele. Seis projetos funcionando no navegador.">
 <meta property="og:image" content="https://codevem.vercel.app/thumb.jpg">
 <meta property="og:url" content="https://codevem.vercel.app/">
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#F3F5FA">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232F5BFF'/%3E%3Cg transform='translate(12,12) scale(.625)'%3E%3Cpath d='M15 14 L32 29 L49 14' fill='none' stroke='%23fff' stroke-width='7' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M15 31 L32 46 L49 31' fill='none' stroke='%23C6F24E' stroke-width='7' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/g%3E%3C/svg%3E">
 <link rel="artifact-thumbnail" href="thumb.jpg">
-<meta name="claude:search" content="Portfólio da codevem, fábrica de software brasileira. Mostra seis projetos demonstrativos que funcionam de verdade no navegador: SaaS de agendamento, app de delivery, sistema de gestão, MVP de orçamentos, loja online e atendimento automático no WhatsApp, com serviços, processo e contato.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light;--navy:#0F1729;--blue:#2F5BFF;--lime:#C6F24E;--bg:#F3F5FA;--ink:#0F1729;--mut:#56617A;--line:#DCE1EC;--card:#fff}
+:root{
+  color-scheme:light;
+  --nevoa:#F3F5FA;--marinho:#0F1729;--azul:#2F5BFF;--azul-esc:#2148DB;--lima:#C6F24E;
+  --branco:#fff;--mudo:#55607A;--linha:#D9DFEC;
+  --display:Outfit,Inter,system-ui,sans-serif;--texto:Inter,system-ui,sans-serif;
+  --ease:cubic-bezier(.23,1,.32,1);
+}
 *{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth;scroll-padding-top:72px}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:Outfit,Inter,sans-serif;line-height:1.05;margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--nevoa);color:var(--marinho);font:16px/1.6 var(--texto);overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:var(--display);margin:0}
+h2,h3{text-wrap:balance}
+p{margin:0;text-wrap:pretty}
 a{color:inherit}
-button{font:inherit;cursor:pointer}
-.wrap{max-width:1240px;margin:0 auto;padding:0 clamp(16px,3vw,32px)}
-/* nav */
-.nav{position:sticky;top:0;z-index:20;background:var(--navy);color:#fff;border-bottom:1px solid #ffffff14}
-.nav .wrap{display:flex;align-items:center;gap:20px;height:64px}
-.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font:700 24px/1 Outfit,sans-serif;letter-spacing:-.02em}
-.logo span{color:var(--lime)}
-.links{display:flex;gap:4px;margin-left:auto}
-.links a{text-decoration:none;padding:8px 12px;border-radius:8px;color:#C9D2E6;font-weight:500}
-.links a:hover{color:#fff;background:#ffffff12}
-.cta{background:var(--lime);color:var(--navy);text-decoration:none;font-weight:700;padding:10px 18px;border-radius:10px;white-space:nowrap;display:inline-flex;align-items:center;min-height:44px}
-.cta:hover{filter:brightness(1.05)}
-.cta.bl{background:var(--blue);color:#fff}
-.cta.gh{background:transparent;border:1.5px solid #ffffff40;color:#fff}
-a:focus-visible,button:focus-visible{outline:3px solid var(--lime);outline-offset:2px}
-/* hero */
-.hero{background:var(--navy);color:#fff;overflow:hidden;position:relative}
-.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:40px;align-items:center;padding-top:56px;padding-bottom:64px}
-.hero h1{font-size:clamp(36px,5vw,60px);font-weight:700;letter-spacing:-.025em}
-.hero p{color:#C9D2E6;font-size:18px;max-width:46ch;margin:18px 0 26px}
-.hero .btns{display:flex;gap:10px;flex-wrap:wrap}
-.chipsrow{display:flex;flex-wrap:wrap;gap:8px;margin-top:28px}
-.facts{list-style:none;padding:0;margin:30px 0 0;display:flex;flex-wrap:wrap;gap:10px 24px;color:#DDE4F3;font-size:15px}.facts li{display:flex;align-items:center;gap:8px}.facts li::before{content:"";width:16px;height:16px;flex:none;border-radius:50%;background:var(--lime) url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 16 16%27%3E%3Cpath d=%27M4 8.5l2.5 2.5L12 5.5%27 fill=%27none%27 stroke=%27%230F1729%27 stroke-width=%272%27/%3E%3C/svg%3E")}
-.chipsrow button{border:1px solid #ffffff26;background:none;border-radius:99px;padding:6px 14px;font-size:14px;color:#DDE4F3;min-height:38px}.chipsrow button:hover{background:#ffffff14;border-color:var(--lime);color:#fff}
-.browser,.mphone{display:block;text-decoration:none;transition:transform .25s}.browser:hover,.mphone:hover{transform:translateY(-4px)}
-.sv{text-decoration:none;color:inherit;transition:border-color .2s,transform .2s}.sv:hover{border-color:var(--blue);transform:translateY(-3px)}.sv em{font-style:normal;color:var(--blue);font-weight:600;font-size:14px;margin-top:auto}
-.pj{transition:box-shadow .2s}.pj:hover{box-shadow:0 16px 40px #0f172918}.pj h3 a{text-decoration:none}.pj h3 a:hover{color:var(--blue)}
-footer a{text-decoration:none}footer a:hover{color:#fff}
-.show{position:relative;height:460px}
-.browser{position:absolute;left:0;top:10px;width:92%;background:#1B2540;border-radius:14px;overflow:hidden;box-shadow:0 30px 80px #0008}
-.browser .bar{display:flex;gap:6px;padding:10px 12px;background:#222D4B}
-.browser .bar i{width:10px;height:10px;border-radius:50%;background:#ffffff30}
-.browser .bar em{margin-left:10px;font-style:normal;font-size:12px;color:#A9B4CF;background:#ffffff12;border-radius:6px;padding:1px 10px}
-.mini{position:relative;overflow:hidden;background:#fff}
-.mini iframe{position:absolute;top:0;left:0;border:0;transform-origin:0 0;pointer-events:none}
-.mphone{position:absolute;right:0;bottom:0;width:200px;background:#000;border-radius:30px;padding:8px;box-shadow:0 30px 60px #000a;border:1px solid #ffffff20}
-.mphone .mini{border-radius:23px;aspect-ratio:9/18.5}
-.glow{position:absolute;right:-120px;top:-120px;width:420px;height:420px;border-radius:50%;background:var(--blue);opacity:.35;filter:blur(90px)}
-/* sections */
-section{padding:80px 0}
-.sh{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;margin-bottom:28px}
-.sh h2{font-size:clamp(30px,4vw,46px);font-weight:700;letter-spacing:-.02em;max-width:20ch}
-.sh p{color:var(--mut);max-width:52ch;margin:0}
-.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:24px}
-.filters button{border:1px solid var(--line);background:#fff;border-radius:99px;padding:8px 16px;font-weight:600;min-height:42px;color:var(--ink)}
-.filters button.on{background:var(--navy);border-color:var(--navy);color:#fff}
-.projs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
-.pj{background:var(--card);border:1px solid var(--line);border-radius:20px;overflow:hidden;display:flex;flex-direction:column}
-.pj .shot{background:var(--sw,#E8ECF6);padding:22px 22px 0;display:block;text-decoration:none}
-.pj .shot .mini{border-radius:12px 12px 0 0;aspect-ratio:16/10;box-shadow:0 -6px 30px #0f172922}
-.pj .body{padding:20px 22px 22px;display:flex;flex-direction:column;gap:10px;flex:1}
-.meta{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
-.type{background:var(--navy);color:var(--lime);font-weight:700;font-size:13px;border-radius:6px;padding:2px 10px}
-.niche{color:var(--mut);font-size:14px;font-weight:500}
-.pj h3{font-size:26px;font-weight:700}
-.pj p{margin:0;color:var(--mut)}
-.feat{list-style:none;padding:0;margin:4px 0 0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 14px;font-size:14.5px}
-.feat li{padding-left:18px;position:relative}
-.feat li::before{content:"";position:absolute;left:0;top:.55em;width:8px;height:8px;border-radius:2px;background:var(--blue)}
-.pj .act{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-top:auto;padding-top:10px}
-.stack{display:flex;gap:6px;flex-wrap:wrap}
-.stack span{font-size:12.5px;border:1px solid var(--line);border-radius:6px;padding:1px 8px;color:var(--mut)}
-.note{font-size:14px;color:var(--mut);margin-top:18px}
-/* nichos */
-.dark{background:var(--navy);color:#fff}
-.dark .sh p{color:#B8C2DA}
-.niches{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px;background:#ffffff18;border-radius:18px;overflow:hidden}
-.nc{background:var(--navy);padding:24px;display:flex;flex-direction:column;gap:8px;text-decoration:none;transition:background .2s}
-.nc:hover{background:#17213A}
-.nc b{font:700 21px/1.15 Outfit,sans-serif}
-.nc span{color:#B8C2DA;font-size:15px}
-.nc em{font-style:normal;color:var(--lime);font-weight:600;font-size:14px;margin-top:auto}
-/* serviços */
-.svcs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
-.sv{background:#fff;border:1px solid var(--line);border-radius:18px;padding:22px;display:flex;flex-direction:column;gap:8px}
-.sv svg{width:40px;height:40px}
-.sv h3{font-size:22px}
-.sv p{margin:0;color:var(--mut);font-size:15px}
+button{font:inherit;color:inherit;cursor:pointer}
+.w{max-width:1280px;margin:0 auto;padding:0 clamp(18px,4vw,48px)}
+:focus-visible{outline:3px solid var(--azul);outline-offset:3px;border-radius:6px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* topo */
+.topo{position:sticky;top:0;z-index:30;background:color-mix(in srgb,var(--nevoa) 88%,transparent);backdrop-filter:saturate(1.4) blur(12px);-webkit-backdrop-filter:saturate(1.4) blur(12px);border-bottom:1px solid transparent;transition:border-color .2s}
+.topo.sc{border-bottom-color:var(--linha)}
+.topo .w{display:flex;align-items:center;gap:28px;height:72px}
+.marca{display:flex;align-items:center;gap:10px;text-decoration:none;font:700 25px/1 var(--display);letter-spacing:-.03em}
+.marca b{font-weight:700;color:var(--azul)}
+.menu{display:flex;gap:4px;margin-left:auto}
+.menu a{text-decoration:none;padding:8px 12px;border-radius:8px;color:var(--mudo);font-weight:500;font-size:15px;transition:color .15s,background-color .15s}
+.menu a:hover{color:var(--marinho);background:#0f17290a}
+.bt{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 20px;border-radius:12px;border:0;text-decoration:none;font-weight:600;font-size:15.5px;white-space:nowrap;transition:transform .16s var(--ease),background-color .15s}
+.bt:active{transform:scale(.97)}
+.bt.esc{background:var(--marinho);color:#fff}.bt.esc:hover{background:#1E2942}
+.bt.lim{background:var(--lima);color:var(--marinho)}.bt.lim:hover{background:#D4F86E}
+.bt.az{background:var(--azul);color:#fff}.bt.az:hover{background:var(--azul-esc)}
+
+/* abertura */
+.abre{padding:clamp(40px,7vw,88px) 0 clamp(28px,4vw,44px)}
+.abre .w{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(0,1fr);gap:clamp(24px,5vw,72px);align-items:end}
+.abre h1{font-size:clamp(44px,6.6vw,96px);font-weight:800;line-height:.95;letter-spacing:-.045em}
+.abre h1 span{display:block;color:var(--azul)}
+.abre p{font-size:clamp(17px,1.5vw,19px);color:var(--mudo);max-width:40ch}
+.abre p strong{color:var(--marinho);font-weight:600}
+
+/* bancada: o seletor de negócios + demo ao vivo */
+.bancada{padding-bottom:clamp(56px,8vw,112px)}
+.mesa{display:grid;grid-template-columns:minmax(260px,.82fr) minmax(0,2fr);background:var(--azul);border-radius:28px;padding:10px;gap:10px;box-shadow:0 1px 0 #ffffff40 inset}
+.lista{list-style:none;margin:0;padding:8px;display:flex;flex-direction:column;gap:2px}
+.lista button{all:unset;box-sizing:border-box;display:grid;grid-template-columns:28px 1fr;gap:2px 10px;width:100%;padding:14px 14px 14px 10px;border-radius:16px;color:#fff;cursor:pointer;transition:background-color .18s,color .18s}
+.lista button:hover{background:#ffffff14}
+.lista button:focus-visible{outline:3px solid var(--lima);outline-offset:-3px}
+.lista .ic{grid-row:span 2;width:28px;height:28px;display:grid;place-items:center;align-self:start;margin-top:1px}
+.lista .ic svg{width:22px;height:22px;transition:transform .3s var(--ease)}
+.lista b{font:600 19px/1.2 var(--display);letter-spacing:-.01em}
+.lista small{font-size:14px;line-height:1.35;color:#F0F4FF}
+.lista [aria-selected=true]{background:var(--lima);color:var(--marinho)}
+.lista [aria-selected=true] small{color:#33402A}
+.lista [aria-selected=true] .ic svg{transform:translateY(2px)}
+.dica{color:#F0F4FF;margin:0;font-size:13.5px;padding:14px 14px 6px 48px;margin-top:auto}
+
+.palco{background:var(--branco);border-radius:20px;overflow:hidden;display:flex;flex-direction:column}
+.barra{display:flex;align-items:center;gap:10px;padding:10px 14px;border-bottom:1px solid var(--linha)}
+.barra .pts{display:flex;gap:6px}.barra .pts i{width:10px;height:10px;border-radius:50%;background:var(--linha)}
+.url{flex:1;max-width:420px;margin:0 auto;background:var(--nevoa);border-radius:8px;padding:4px 12px;font-size:13px;color:var(--mudo);text-align:center;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.barra a{font-size:14px;font-weight:600;color:var(--azul);text-decoration:none;padding:4px 6px;border-radius:6px;white-space:nowrap}
+.barra a:hover{text-decoration:underline}
+.tela{position:relative;aspect-ratio:16/10;background:var(--nevoa);overflow:hidden}
+.tela .fr{position:absolute;inset:0;opacity:0;visibility:hidden;transition:opacity .28s var(--ease),visibility 0s .28s}
+.tela .fr.on{opacity:1;visibility:visible;transition:opacity .28s var(--ease)}
+.tela iframe{border:0;position:absolute;top:0;left:0;transform-origin:0 0;background:#fff}
+/* moldura de celular para os apps */
+.tela .fr.cel{display:grid;place-items:center;background:var(--nevoa) radial-gradient(circle at 50% 120%,#2F5BFF22,transparent 60%)}
+.cel .aparelho{position:relative;height:calc(100% - 36px);aspect-ratio:9/18.5;background:var(--marinho);border-radius:38px;padding:9px;box-shadow:0 24px 60px #0f172933}
+.cel .aparelho div{position:relative;width:100%;height:100%;border-radius:30px;overflow:hidden;background:#fff}
+.carrega{position:absolute;inset:0;display:grid;place-items:center;color:var(--mudo);font-size:14px}
+.sobre{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:8px 32px;padding:22px 24px 24px;border-top:1px solid var(--linha)}
+.sobre h2{font-size:26px;font-weight:700;letter-spacing:-.02em;display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px}
+.sobre h2 em{font:500 14px/1 var(--texto);font-style:normal;color:var(--azul);background:#2F5BFF14;padding:5px 9px;border-radius:7px}
+.sobre p{color:var(--mudo);margin-top:6px}
+.sobre ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:6px 18px;font-size:14.5px;align-content:start}
+.sobre li{display:flex;gap:8px;align-items:baseline}
+.sobre li::before{content:"";flex:none;width:7px;height:7px;border-radius:2px;background:var(--azul);transform:translateY(-1px)}
+.aviso{font-size:13.5px;color:var(--mudo);margin-top:14px}
+
+/* o que a gente constrói */
+.sec{padding:clamp(64px,9vw,128px) 0}
+.cab{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px 48px;align-items:end;margin-bottom:clamp(28px,4vw,48px)}
+.cab h2{font-size:clamp(34px,4.6vw,60px);font-weight:700;letter-spacing:-.035em;line-height:1}
+.cab p{color:var(--mudo);max-width:46ch;font-size:17px}
+.fazemos{list-style:none;margin:0;padding:0;border-top:2px solid var(--marinho)}
+.fazemos li{border-bottom:1px solid var(--linha)}
+.fazemos a{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr) 200px;gap:8px 40px;align-items:center;padding:26px 4px;text-decoration:none;transition:background-color .2s}
+.fazemos h3{font-size:clamp(26px,2.8vw,36px);font-weight:700;letter-spacing:-.025em;line-height:1.05}
+.fazemos p{color:var(--mudo)}
+.fazemos .ex{justify-self:end;font-size:14.5px;font-weight:600;color:var(--azul);white-space:nowrap;display:flex;align-items:center;gap:8px}
+.fazemos .ex svg{transition:transform .25s var(--ease)}
+@media (hover:hover){.fazemos a:hover{background:#2F5BFF0a}.fazemos a:hover .ex svg{transform:translateY(3px)}}
+
 /* processo */
-.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;position:relative}
-.step{padding:0 18px 0 0}
-.step .ln{height:6px;border-radius:6px;background:var(--line);margin-bottom:18px;position:relative;overflow:hidden}
-.step .ln i{position:absolute;inset:0;background:var(--blue);width:var(--w)}
-.step b{font:700 20px/1.2 Outfit,sans-serif;display:block;margin-bottom:6px}
-.step small{display:inline-block;background:var(--lime);color:var(--navy);font-weight:700;border-radius:6px;padding:0 8px;margin-bottom:8px;font-size:13px}
-.step p{margin:0;color:var(--mut);font-size:15px}
+.proc{background:var(--marinho);color:#fff}
+.proc .cab p{color:#B7C1D9}
+.passos{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+.passos li{display:flex;flex-direction:column;gap:12px;padding-top:22px;border-top:2px solid #ffffff26;position:relative}
+.passos li::before{content:"";position:absolute;top:-2px;left:0;height:2px;width:var(--p);background:var(--lima)}
+.passos .qd{font:600 14px/1 var(--texto);color:var(--lima)}
+.passos h3{font-size:26px;font-weight:700;letter-spacing:-.02em;line-height:1.1}
+.passos p{color:#B7C1D9;font-size:15.5px}
+.passos svg{width:34px;height:34px}
+
 /* contato */
-.contact{background:var(--blue);color:#fff}
-.contact .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:start}
-.contact h2{font-size:clamp(32px,4.4vw,52px);font-weight:700;letter-spacing:-.02em}
-.contact p{color:#E3E9FF;font-size:18px}
-.ch{display:flex;flex-direction:column;gap:10px;margin-top:22px}
-.ch a{display:flex;gap:12px;align-items:center;background:#ffffff1c;border-radius:12px;padding:12px 16px;text-decoration:none;font-weight:600;min-height:52px}
-.ch a:hover{background:#ffffff2a}
-form{background:#fff;color:var(--ink);border-radius:20px;padding:24px;display:flex;flex-direction:column;gap:12px}
-label{display:flex;flex-direction:column;gap:4px;font-weight:600;font-size:14px}
-input,select,textarea{font:inherit;font-size:16px;border:1px solid var(--line);border-radius:10px;padding:11px 12px;min-height:46px;background:#fff;color:var(--ink);width:100%}
-textarea{min-height:96px;resize:vertical}
-.out{background:var(--bg);border-radius:12px;padding:12px;white-space:pre-wrap;font-size:14px;display:none}
-.sbtn{border:0;background:var(--navy);color:#fff;border-radius:10px;padding:12px;font-weight:700;min-height:48px}
-footer{background:var(--navy);color:#A9B4CF;padding:28px 0;font-size:14px}
-footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center}
-@media(max-width:980px){.hero .wrap,.contact .wrap{grid-template-columns:1fr}.show{height:420px}.projs{grid-template-columns:1fr}.niches,.svcs{grid-template-columns:repeat(2,minmax(0,1fr))}.steps{grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 0}}
-@media(max-width:640px){.links{display:none}.nav .cta{margin-left:auto}.niches,.svcs{grid-template-columns:1fr}.steps{grid-template-columns:1fr}.show{height:330px}.mphone{width:140px;border-radius:22px;padding:6px}.mphone .mini{border-radius:17px}.feat{grid-template-columns:1fr}section{padding:56px 0}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+.ctt .w{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,80px);align-items:start}
+.ctt h2{font-size:clamp(36px,5vw,68px);font-weight:800;letter-spacing:-.04em;line-height:.98}
+.ctt .w>div>p{color:var(--mudo);font-size:18px;margin:20px 0 28px;max-width:38ch}
+.canais{display:flex;flex-direction:column;gap:10px;max-width:420px}
+.canais a{display:flex;align-items:center;gap:14px;padding:14px 18px;border-radius:14px;background:var(--branco);border:1px solid var(--linha);text-decoration:none;font-weight:600;min-height:56px;transition:border-color .15s}
+.canais a:hover{border-color:var(--azul)}
+.canais svg{flex:none;color:var(--azul)}
+form{background:var(--branco);border:1px solid var(--linha);border-radius:24px;padding:clamp(20px,3vw,32px);display:flex;flex-direction:column;gap:16px}
+form h3{font-size:24px;font-weight:700;letter-spacing:-.02em}
+label{display:flex;flex-direction:column;gap:6px;font-weight:600;font-size:14.5px}
+input,select,textarea{font:inherit;font-size:16px;border:1px solid var(--linha);border-radius:12px;padding:12px 14px;min-height:50px;background:var(--nevoa);color:var(--marinho);width:100%;transition:border-color .15s,background-color .15s}
+input:hover,select:hover,textarea:hover{border-color:#B9C2D6}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--azul);background:#fff;box-shadow:0 0 0 3px #2F5BFF26}
+textarea{min-height:110px;resize:vertical}
+.saida{display:none;background:var(--nevoa);border-radius:14px;padding:16px;font-size:14.5px;white-space:pre-wrap}
+.saida.on{display:block}
+.saida .bt{width:100%;margin-top:12px}
+
+footer{border-top:1px solid var(--linha);padding:28px 0 36px;color:var(--mudo);font-size:14.5px}
+footer .w{display:flex;justify-content:space-between;gap:12px 24px;flex-wrap:wrap;align-items:center}
+footer a{text-decoration:none}footer a:hover{color:var(--marinho);text-decoration:underline}
+footer nav{display:flex;gap:20px;flex-wrap:wrap}
+
+@media (max-width:1020px){
+  .abre .w,.cab,.ctt .w{grid-template-columns:1fr}
+  .mesa{grid-template-columns:1fr}
+  .lista{flex-direction:row;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px;gap:6px;scrollbar-width:none}
+  .lista::-webkit-scrollbar{display:none}
+  .lista li{flex:none;scroll-snap-align:start}
+  .lista button{grid-template-columns:24px auto;padding:10px 14px 10px 8px;border-radius:12px;align-items:center}
+  .lista .ic{grid-row:auto;margin:0}
+  .lista small,.dica{display:none}
+  .lista b{font-size:16px;white-space:nowrap}
+  .passos{grid-template-columns:1fr 1fr;gap:36px 20px}
+  .fazemos a{grid-template-columns:1fr auto}
+  .fazemos .ex{justify-self:end}
+  .fazemos p{grid-column:1/-1;grid-row:2}
+}
+@media (max-width:640px){
+  .menu{display:none}.topo .bt{margin-left:auto;min-height:42px;padding:0 16px}
+  .mesa{border-radius:22px;padding:8px;gap:8px;margin:0 calc(-1 * clamp(18px,4vw,48px) + 8px)}
+  .tela{aspect-ratio:auto;height:min(640px,78svh)}
+  .barra .pts{display:none}
+  .sobre{grid-template-columns:1fr;padding:18px}
+  .sobre ul{grid-template-columns:1fr}
+  .passos{grid-template-columns:1fr}
+  .fazemos a{padding:20px 2px;gap:6px 16px}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before{transition:none!important}}
 </style>
 </head>
 <body>
-<header class="nav"><div class="wrap">
-  <a class="logo" href="#topo" aria-label="codevem, início"><svg width="34" height="34" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#2F5BFF"/><g transform="translate(12,12) scale(.625)"><path d="M15 14 L32 29 L49 14" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><path d="M15 31 L32 46 L49 31" fill="none" stroke="#C6F24E" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></g></svg><span>code<span>vem</span></span></a>
-  <nav class="links" aria-label="Seções"><a href="#projetos">Projetos</a><a href="#nichos">Para quem</a><a href="#servicos">Serviços</a><a href="#processo">Processo</a></nav>
-  <a class="cta" href="#contato">Pedir orçamento</a>
+<a class="sr" href="#bancada">Pular para os projetos</a>
+<header class="topo" id="topo"><div class="w">
+  <a class="marca" href="#" aria-label="codevem, início"><svg width="34" height="34" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#2F5BFF"/><g transform="translate(12,12) scale(.625)"><path d="M15 14 L32 29 L49 14" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><path d="M15 31 L32 46 L49 31" fill="none" stroke="#C6F24E" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></g></svg><span>code<b>vem</b></span></a>
+  <nav class="menu" aria-label="Seções"><a href="#bancada">Projetos</a><a href="#fazemos">O que fazemos</a><a href="#processo">Como funciona</a></nav>
+  <a class="bt esc" href="#contato">Pedir orçamento</a>
 </div></header>
 
-<section class="hero" id="topo" style="padding:0"><div class="glow"></div><div class="wrap">
-  <div>
-    <h1>Software sob medida para tirar seu negócio da planilha e do caderninho.</h1>
-    <p>A codevem cria SaaS, apps de celular, sistemas web e MVPs para pequenas e médias empresas. Aqui embaixo tem 6 projetos funcionando: abra, clique e teste como se fosse cliente.</p>
-    <div class="btns"><a class="cta" href="#projetos">Testar os projetos</a><a class="cta gh" href="#contato">Falar com a gente</a></div>
-    <ul class="facts"><li>Protótipo navegável em até 1 semana</li><li>Entregas toda semana</li><li>Suporte depois do lançamento</li></ul>
-  </div>
-  <div class="show">
-    <a class="browser" href="agenda.html" aria-label="Abrir a demo Agendaí"><div class="bar"><i></i><i></i><i></i><em>agendai.app/domcorte</em></div><div class="mini" data-src="agenda.html" data-w="1280" style="aspect-ratio:16/10"></div></a>
-    <a class="mphone" href="marmita.html" aria-label="Abrir a demo Marmita da Lu"><div class="mini" data-src="marmita.html" data-w="390" data-phone></div></a>
-  </div>
+<main>
+<section class="abre"><div class="w">
+  <h1>Escolha um negócio. <span>A gente mostra o sistema.</span></h1>
+  <p>A codevem é uma fábrica de software para pequenas e médias empresas. <strong>Os seis projetos abaixo funcionam de verdade:</strong> clique, agende, faça um pedido, mande uma mensagem.</p>
 </div></section>
 
-<section id="projetos"><div class="wrap">
-  <div class="sh"><h2>Projetos que você pode abrir e usar</h2><p>Cada um resolve um problema real de um tipo de negócio que mais procura tecnologia hoje. Todos rodam no navegador, com telas, cadastros e fluxos completos.</p></div>
-  <div class="filters" id="filters" role="group" aria-label="Filtrar projetos"></div>
-  <div class="projs" id="projs"></div>
-  <p class="note">Projetos demonstrativos criados pela codevem, com empresas e dados fictícios, para mostrar o tipo de produto que entregamos.</p>
-</div></section>
-
-<section class="dark" id="nichos"><div class="wrap">
-  <div class="sh"><h2>Para quem a gente faz</h2><p>Negócios que ainda vivem de WhatsApp, planilha e caderno, e perdem venda por isso. Clique para ver a solução de cada um.</p></div>
-  <div class="niches" id="niches"></div>
-</div></section>
-
-<section id="servicos"><div class="wrap">
-  <div class="sh"><h2>O que a codevem entrega</h2><p>Do protótipo ao produto no ar, com design, código, publicação e suporte.</p></div>
-  <div class="svcs" id="svcs"></div>
-</div></section>
-
-<section id="processo" style="padding-top:0"><div class="wrap">
-  <div class="sh"><h2>Como funciona</h2><p>Você vê o projeto andando toda semana, sem sumiço e sem surpresa no final.</p></div>
-  <div class="steps" id="steps"></div>
-</div></section>
-
-<section class="contact" id="contato"><div class="wrap">
-  <div>
-    <h2>Tem uma ideia ou um processo travado? Conta pra gente.</h2>
-    <p>Respondemos em até 1 dia útil com um caminho e uma estimativa.</p>
-    <div class="ch">
-      <a href="https://instagram.com/codevem" target="_blank" rel="noopener"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>@codevem no Instagram</a>
-      <a href="mailto:contato.codevem@gmail.com"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>contato.codevem@gmail.com</a>
+<section class="bancada" id="bancada" aria-label="Projetos para testar"><div class="w">
+  <div class="mesa">
+    <div style="display:flex;flex-direction:column">
+      <ul class="lista" id="lista" role="tablist" aria-label="Tipo de negócio"></ul>
+      <p class="dica" id="dica">Use as setas do teclado para trocar de projeto.</p>
+    </div>
+    <div class="palco" id="palco" role="tabpanel" aria-labelledby="">
+      <div class="barra"><span class="pts" aria-hidden="true"><i></i><i></i><i></i></span><span class="url" id="url"></span><a id="abrir" href="#">Abrir em tela cheia</a></div>
+      <div class="tela" id="tela"></div>
+      <div class="sobre" id="sobre"></div>
     </div>
   </div>
-  <form id="f">
-    <b style="font:700 22px Outfit,sans-serif">Pedir orçamento</b>
-    <label>Seu nome<input id="fn" required autocomplete="name"></label>
-    <label>Tipo de negócio<select id="fb"><option>Delivery / restaurante</option><option>Barbearia, salão ou estética</option><option>Comércio / distribuidora</option><option>Prestador de serviço</option><option>Loja de roupas / Instagram</option><option>Clínica ou consultório</option><option>Startup / ideia nova</option><option>Outro</option></select></label>
-    <label>O que você precisa?<textarea id="fm" placeholder="Ex.: quero que meus clientes agendem sozinhos pelo link da bio"></textarea></label>
-    <button class="sbtn">Montar mensagem</button>
-    <div class="out" id="out" aria-live="polite"></div>
-  </form>
+  <p class="aviso">Projetos demonstrativos da codevem, com empresas e dados fictícios.</p>
 </div></section>
 
-<footer><div class="wrap"><a href="#topo">© 2026 codevem · fábrica de software</a><span><a href="https://instagram.com/codevem" target="_blank" rel="noopener">Instagram @codevem</a> · <a href="mailto:contato.codevem@gmail.com">contato.codevem@gmail.com</a></span></div></footer>
+<section class="sec" id="fazemos" style="padding-top:0"><div class="w">
+  <div class="cab"><h2>O que a gente constrói</h2><p>Do primeiro protótipo ao produto no ar, com design, código, publicação e suporte. Cada item tem um exemplo funcionando lá em cima.</p></div>
+  <ul class="fazemos" id="servicos"></ul>
+</div></section>
+
+<section class="sec proc" id="processo"><div class="w">
+  <div class="cab"><h2>Como um projeto anda</h2><p>Você vê o sistema crescendo toda semana. Nada de sumir por três meses e aparecer com uma surpresa.</p></div>
+  <ol class="passos" id="passos"></ol>
+</div></section>
+
+<section class="sec ctt" id="contato"><div class="w">
+  <div>
+    <h2>Conta o que trava no seu negócio.</h2>
+    <p>Respondemos em até 1 dia útil com um caminho e uma estimativa.</p>
+    <div class="canais">
+      <a href="https://instagram.com/codevem" target="_blank" rel="noopener"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>@codevem no Instagram</a>
+      <a href="mailto:contato.codevem@gmail.com"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>contato.codevem@gmail.com</a>
+    </div>
+  </div>
+  <form id="form">
+    <h3>Pedir orçamento</h3>
+    <label>Seu nome<input id="fn" required autocomplete="name"></label>
+    <label>Tipo de negócio<select id="fb"></select></label>
+    <label>O que você precisa?<textarea id="fm" placeholder="Ex.: quero que meus clientes agendem sozinhos pelo link da bio"></textarea></label>
+    <button class="bt esc" type="submit">Montar mensagem</button>
+    <div class="saida" id="saida" aria-live="polite"></div>
+  </form>
+</div></section>
+</main>
+
+<footer><div class="w"><span>© 2026 codevem, fábrica de software</span><nav><a href="https://instagram.com/codevem" target="_blank" rel="noopener">Instagram</a><a href="mailto:contato.codevem@gmail.com">E-mail</a><a href="#topo">Voltar ao topo</a></nav></div></footer>
 
 <script>
 {
 const $=i=>document.getElementById(i);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const reduz=matchMedia('(prefers-reduced-motion: reduce)');
+const seta='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l6 5 6-5"/><path d="M6 13l6 5 6-5"/></svg>';
+
+/* os seis projetos */
 const P=[
- {f:'agenda.html',type:'SaaS',cat:'saas',name:'Agendaí',niche:'Barbearias, salões e estética',sw:'#F3DED2',
-  pr:'O cliente marca o horário sozinho pelo link da bio e a barbearia para de responder mensagem para agendar.',
-  feat:['Agenda por profissional','Página de agendamento do cliente','Lembrete por WhatsApp','Clientes e faltas','Financeiro e comissões','Vários estabelecimentos (multi-loja)'],stack:['Web app','Assinatura mensal','Multiempresa']},
- {f:'marmita.html',type:'App de celular',cat:'app',name:'Marmita da Lu',niche:'Marmitarias, restaurantes e delivery',sw:'#FFE3DC',
-  pr:'Cardápio, sacola, Pix e acompanhamento da entrega no celular, com o painel da cozinha recebendo tudo na hora.',
-  feat:['Cardápio com adicionais','Pagamento por Pix','Rastreio do pedido','Painel da cozinha','Frete grátis por valor','Pedidos em tempo real'],stack:['Android e iPhone','Painel web','Sem taxa de marketplace']},
- {f:'gestor.html',type:'Sistema web',cat:'web',name:'Casa Forte Gestão',niche:'Comércio, distribuidoras e PMEs',sw:'#DDF3F5',
-  pr:'A planilha da loja vira sistema em um clique: estoque que baixa sozinho, alerta de reposição e painel de vendas.',
-  feat:['Importa a planilha atual','Painel de vendas e lucro','Estoque com alerta','Venda baixa o estoque','Contas a pagar e receber','Relatórios'],stack:['Sistema sob medida','Acesso por login','Funciona no PC e celular']},
- {f:'orcamento.html',type:'MVP',cat:'mvp',name:'OrçaJá',niche:'Eletricistas, pintores e prestadores',sw:'#FFF3C2',
-  pr:'MVP para validar uma ideia em semanas: orçamento profissional pelo celular, enviado no WhatsApp e aprovado pelo cliente em um link.',
-  feat:['Modelos por profissão','Prévia do documento ao vivo','Mensagem pronta para WhatsApp','Link de aprovação do cliente','Taxa de aprovação','Funil de orçamentos'],stack:['MVP','Mobile first','Pronto para validar']},
- {f:'catalogo.html',type:'Loja online',cat:'loja',name:'Ateliê Maré',niche:'Lojas de roupa que vendem pelo Instagram',sw:'#EFE4D6',
-  pr:'Catálogo bonito com filtros, cor e tamanho, sacola e pedido fechado no WhatsApp ou Pix, sem pagar comissão de marketplace.',
-  feat:['Catálogo com filtros','Cor e tamanho por peça','Controle de esgotados','Sacola e frete grátis','Pedido pelo WhatsApp','Link para a bio'],stack:['Site próprio','Catálogo','Pix e cartão']},
- {f:'atendimento.html',type:'Automação',cat:'auto',name:'Clínica Sorrir',niche:'Clínicas, consultórios e odontologia',sw:'#E3F1FC',
-  pr:'Robô no WhatsApp que responde na hora, tira dúvidas de preço e convênio e marca consulta 24 horas por dia.',
-  feat:['Responde em segundos','Agenda direto na agenda','Entende texto livre','Passa para a recepção','Lembrete 24h antes','Painel de conversas'],stack:['WhatsApp','Chatbot','Integração com agenda']}];
-const F=[['all','Todos'],['saas','SaaS'],['app','App de celular'],['web','Sistema web'],['mvp','MVP'],['loja','Loja online'],['auto','Automação']];
-let fil='all';
-function projs(){
-  $('filters').innerHTML=F.map(([k,l])=>`<button class="${fil===k?'on':''}" data-f="${k}" aria-pressed="${fil===k}">${l}</button>`).join('');
-  $('projs').innerHTML=P.filter(p=>fil==='all'||p.cat===fil).map(p=>`<article class="pj"><a class="shot" href="${p.f}" style="--sw:${p.sw}" aria-label="Abrir demo ${p.name}"><div class="mini" data-src="${p.f}" data-w="1280"></div></a>
-  <div class="body"><div class="meta"><span class="type">${p.type}</span><span class="niche">${p.niche}</span></div><h3><a href="${p.f}">${p.name}</a></h3><p>${p.pr}</p><ul class="feat">${p.feat.map(x=>`<li>${x}</li>`).join('')}</ul>
-  <div class="act"><div class="stack">${p.stack.map(s=>`<span>${s}</span>`).join('')}</div><a class="cta bl" href="${p.f}">Abrir demo</a></div></div></article>`).join('');
-  frames();
+ {id:'barbearia',f:'agenda.html',neg:'Barbearia e salão',dor:'Horário marcado no caderno e cliente que falta',nome:'Agendaí',tipo:'SaaS',url:'agendai.app/domcorte',cel:false,
+  txt:'O cliente marca o horário sozinho pelo link da bio, recebe lembrete no WhatsApp e a barbearia para de responder mensagem só para agendar.',
+  feat:['Agenda por profissional','Página de agendamento','Lembrete por WhatsApp','Controle de faltas','Comissões e financeiro','Várias unidades']},
+ {id:'marmitaria',f:'marmita.html',neg:'Marmitaria e delivery',dor:'Pedido perdido na conversa e taxa alta de app',nome:'Marmita da Lu',tipo:'App de celular',url:'Marmita da Lu · app',cel:true,
+  txt:'Cardápio, sacola, Pix e acompanhamento da entrega no celular, com a cozinha recebendo o pedido na hora e sem comissão de marketplace.',
+  feat:['Cardápio com adicionais','Pagamento por Pix','Rastreio do pedido','Painel da cozinha','Frete grátis por valor','Android e iPhone']},
+ {id:'comercio',f:'gestor.html',neg:'Comércio e distribuidora',dor:'Estoque na planilha e lucro que ninguém sabe',nome:'Casa Forte Gestão',tipo:'Sistema web',url:'gestao.casaforte.com.br',cel:false,
+  txt:'A planilha da loja vira sistema: estoque que baixa sozinho a cada venda, alerta de reposição e o lucro do mês numa tela só.',
+  feat:['Importa a planilha atual','Painel de vendas e lucro','Alerta de reposição','Venda baixa o estoque','Contas a pagar e receber','Relatórios']},
+ {id:'prestador',f:'orcamento.html',neg:'Prestador de serviço',dor:'Orçamento no bloco de notas, sem resposta',nome:'OrçaJá',tipo:'MVP',url:'orcaja.app',cel:false,
+  txt:'Uma ideia validada em semanas: orçamento profissional feito no celular, enviado no WhatsApp e aprovado pelo cliente num link.',
+  feat:['Modelos por profissão','Prévia ao vivo','Envio pelo WhatsApp','Aprovação por link','Taxa de aprovação','Funil de orçamentos']},
+ {id:'loja',f:'catalogo.html',neg:'Loja que vende no Instagram',dor:'Cliente pergunta o preço no direct e some',nome:'Ateliê Maré',tipo:'Loja online',url:'ateliemare.com.br',cel:false,
+  txt:'Catálogo com filtros, cor e tamanho, sacola e pedido fechado no WhatsApp ou no Pix, direto do link da bio.',
+  feat:['Catálogo com filtros','Cor e tamanho por peça','Controle de esgotados','Sacola e frete','Pedido pelo WhatsApp','Link para a bio']},
+ {id:'clinica',f:'atendimento.html',neg:'Clínica e consultório',dor:'Recepção lotada e mensagem sem resposta à noite',nome:'Clínica Sorrir',tipo:'Automação',url:'atendimento.clinicasorrir.com.br',cel:false,
+  txt:'Um robô no WhatsApp que responde na hora, tira dúvida de preço e convênio e marca consulta 24 horas por dia.',
+  feat:['Responde em segundos','Marca na agenda','Entende texto livre','Passa para a recepção','Lembrete 24h antes','Painel de conversas']}
+];
+
+/* lista de negócios (abas acessíveis) */
+$('lista').innerHTML=P.map((p,i)=>`<li role="presentation"><button role="tab" id="tab-${p.id}" aria-controls="palco" aria-selected="false" tabindex="-1" data-i="${i}"><span class="ic">${seta}</span><b>${p.neg}</b><small>${p.dor}</small></button></li>`).join('');
+const tabs=[...document.querySelectorAll('#lista button')];
+const telas={};let atual=-1;
+
+function encaixa(){
+  const t=$('tela');const p=P[atual];if(!p)return;const fr=telas[p.id];if(!fr)return;
+  const ifr=fr.querySelector('iframe');const box=fr.querySelector('.aparelho div')||t;
+  const W=box.clientWidth,H=box.clientHeight;
+  const base=p.cel?390:(W<700?W:1280);
+  const s=W/base;
+  ifr.style.width=base+'px';ifr.style.height=(H/s)+'px';ifr.style.transform=`scale(${s})`;
 }
-const NICHE=[['Delivery e marmitarias','Pedido perdido no meio da conversa e taxa alta de app de entrega.','marmita.html','App de pedidos próprio'],
- ['Barbearias, salões e estética','Horário marcado no caderno, cliente que falta e telefone tocando.','agenda.html','Agendamento online'],
- ['Comércio e distribuidoras','Estoque na planilha, sem saber o lucro do mês nem o que repor.','gestor.html','Sistema de gestão'],
- ['Prestadores de serviço','Orçamento no papel ou no bloco de notas, sem padrão e sem retorno.','orcamento.html','Orçamento pelo celular'],
- ['Lojas que vendem no Instagram','Cliente pergunta preço no direct e some antes de fechar.','catalogo.html','Catálogo e loja própria'],
- ['Clínicas e consultórios','Recepção sobrecarregada e mensagem sem resposta fora do horário.','atendimento.html','Atendimento automático']];
-$('niches').innerHTML=NICHE.map(n=>`<a class="nc" href="${n[2]}"><b>${n[0]}</b><span>${n[1]}</span><em>${n[3]} →</em></a>`).join('');
-const I={saas:'<rect x="4" y="8" width="32" height="24" rx="4"/><path d="M4 15h32M10 22h8M10 27h14"/>',app:'<rect x="12" y="4" width="16" height="32" rx="4"/><path d="M18 31h4"/>',web:'<rect x="4" y="6" width="32" height="22" rx="3"/><path d="M14 34h12M20 28v6M10 20l5-5 4 4 7-7"/>',mvp:'<path d="M20 4c6 4 9 10 9 17l-4 5H15l-4-5c0-7 3-13 9-17z"/><circle cx="20" cy="16" r="3"/><path d="M15 26l-4 8 6-3M25 26l4 8-6-3"/>',loja:'<path d="M8 14h24l-2 20H10z"/><path d="M15 14v-3a5 5 0 0 1 10 0v3"/>',auto:'<path d="M6 30l2-7a12 12 0 1 1 5 5z"/><path d="M15 17h10M15 22h6"/>'};
-const SV=[['saas','SaaS','Produto por assinatura, com login, planos e painel para várias empresas usarem ao mesmo tempo.'],['app','App de celular','Android e iPhone, com notificações, Pix e painel de gestão para o dono do negócio.'],['web','Sistema web sob medida','Troca planilhas e processos manuais por um sistema feito do jeito que a sua empresa trabalha.'],['mvp','MVP para startups','A primeira versão da sua ideia, enxuta e no ar rápido, para validar com clientes reais.'],['loja','Sites e lojas online','Catálogo, loja e landing page que vendem, ligados ao WhatsApp, Pix e Instagram.'],['auto','Automação e IA','Robôs de atendimento no WhatsApp e integrações que fazem o trabalho repetitivo sozinhas.']];
-$('svcs').innerHTML=SV.map(s=>`<a class="sv" href="#projetos" data-go="${s[0]}"><svg viewBox="0 0 40 40" fill="none" stroke="#2F5BFF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${I[s[0]]}</svg><h3>${s[1]}</h3><p>${s[2]}</p><em>Ver exemplo →</em></a>`).join('');
-const ST=[['Conversa','1 dia','Entendemos o negócio, o problema e o que dá mais retorno fazer primeiro.'],['Protótipo navegável','em até 1 semana','Você clica nas telas antes de qualquer linha de código, igual aos projetos desta página.'],['Desenvolvimento','entregas semanais','Toda semana uma versão nova para testar. Você acompanha tudo.'],['Lançamento e suporte','contínuo','Publicamos, treinamos sua equipe e seguimos melhorando.']];
-$('steps').innerHTML=ST.map((s,i)=>`<div class="step"><div class="ln"><i style="--w:${(i+1)*25}%"></i></div><small>${s[1]}</small><b>${s[0]}</b><p>${s[2]}</p></div>`).join('');
-/* miniaturas ao vivo das demos */
-const ro=new ResizeObserver(es=>es.forEach(e=>{const m=e.target,f=m.firstChild;if(!f)return;const w=+m.dataset.w,s=m.clientWidth/w;f.style.transform=`scale(${s})`;f.style.width=w+'px';f.style.height=(m.clientHeight/s)+'px'}));
-function frames(){document.querySelectorAll('.mini[data-src]').forEach(m=>{if(m.firstChild)return;const f=document.createElement('iframe');f.src=m.dataset.src+(m.dataset.phone!==undefined?'?preview=phone':'?preview');f.loading='lazy';f.tabIndex=-1;f.title='Prévia de '+m.dataset.src;f.setAttribute('aria-hidden','true');m.appendChild(f);ro.observe(m)})}
-$('filters').addEventListener('click',e=>{const b=e.target.closest('button');if(b){fil=b.dataset.f;projs()}});
-projs();
-document.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(!g)return;e.preventDefault();fil=g.dataset.go;projs();$('projetos').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})});
-$('f').addEventListener('submit',e=>{e.preventDefault();const t=`Olá, codevem! Sou ${$('fn').value.trim()} (${$('fb').value}).\n${$('fm').value.trim()||'Quero conversar sobre um projeto.'}`;const o=$('out');o.style.display='block';o.innerHTML=`<b>Mensagem pronta.</b> Copie e mande no direct do @codevem ou para contato.codevem@gmail.com:\n\n${esc(t)}\n\n<button type="button" class="sbtn" id="cp" style="width:100%">Copiar mensagem</button>`;$('cp').onclick=()=>{try{navigator.clipboard.writeText(t).then(()=>$('cp').textContent='Copiado!',()=>$('cp').textContent='Selecione e copie o texto acima')}catch(_){$('cp').textContent='Selecione e copie o texto acima'}}});
+function mostra(i,foco){
+  if(i===atual)return;atual=i;const p=P[i];
+  tabs.forEach((b,k)=>{b.setAttribute('aria-selected',k===i);b.tabIndex=k===i?0:-1});
+  if(foco)tabs[i].focus();
+  tabs[i].scrollIntoView({block:'nearest',inline:'nearest',behavior:reduz.matches?'auto':'smooth'});
+  $('palco').setAttribute('aria-labelledby','tab-'+p.id);
+  const t=$('tela');
+  if(!telas[p.id]){
+    const fr=document.createElement('div');fr.className='fr'+(p.cel?' cel':'');
+    const q=p.cel?'?preview=phone':'?preview';
+    const ifr=`<iframe src="${p.f}${q}" title="Demonstração ${esc(p.nome)}" loading="eager"></iframe>`;
+    fr.innerHTML=p.cel?`<div class="aparelho"><div><span class="carrega">Carregando…</span>${ifr}</div></div>`:`<span class="carrega">Carregando…</span>${ifr}`;
+    t.appendChild(fr);telas[p.id]=fr;
+  }
+  Object.values(telas).forEach(f=>f.classList.toggle('on',f===telas[p.id]));
+  $('url').textContent=p.url;
+  $('abrir').href=p.f;$('abrir').setAttribute('aria-label','Abrir '+p.nome+' em tela cheia');
+  $('sobre').innerHTML=`<div><h2>${p.nome} <em>${p.tipo}</em></h2><p>${p.txt}</p></div><ul>${p.feat.map(x=>`<li>${x}</li>`).join('')}</ul>`;
+  encaixa();
+  if(history.replaceState&&foco!==undefined)history.replaceState(null,'','#'+p.id);
+}
+$('lista').addEventListener('click',e=>{const b=e.target.closest('button');if(b)mostra(+b.dataset.i,false)});
+$('lista').addEventListener('keydown',e=>{
+  const k={ArrowDown:1,ArrowRight:1,ArrowUp:-1,ArrowLeft:-1}[e.key];
+  if(k){e.preventDefault();mostra((atual+k+P.length)%P.length,true)}
+  else if(e.key==='Home'){e.preventDefault();mostra(0,true)}
+  else if(e.key==='End'){e.preventDefault();mostra(P.length-1,true)}
+});
+new ResizeObserver(encaixa).observe($('tela'));
+const ini=P.findIndex(p=>'#'+p.id===location.hash);
+mostra(ini<0?0:ini);
+if(ini>=0)requestAnimationFrame(()=>$('bancada').scrollIntoView());
+
+/* serviços, cada um ligado a um exemplo */
+const S=[['Sistema web sob medida','Troca planilha e processo manual por um sistema feito do jeito que sua empresa já trabalha.','comercio'],
+ ['App de celular','Android e iPhone, com notificação, Pix e um painel para o dono acompanhar tudo.','marmitaria'],
+ ['SaaS','Produto por assinatura, com login, planos e várias empresas usando ao mesmo tempo.','barbearia'],
+ ['MVP para startups','A primeira versão da sua ideia, enxuta e no ar rápido, para testar com clientes reais.','prestador'],
+ ['Loja e catálogo online','Vitrine própria ligada ao WhatsApp, ao Pix e ao Instagram, sem comissão.','loja'],
+ ['Automação e IA','Atendimento no WhatsApp e integrações que fazem o trabalho repetitivo sozinhas.','clinica']];
+$('servicos').innerHTML=S.map(s=>{const p=P.find(x=>x.id===s[2]);return `<li><a href="#${s[2]}" data-ir="${s[2]}"><h3>${s[0]}</h3><p>${s[1]}</p><span class="ex">Ver ${p.nome} ${seta.replace('<svg','<svg width="18" height="18"')}</span></a></li>`}).join('');
+document.addEventListener('click',e=>{const a=e.target.closest('[data-ir]');if(!a)return;e.preventDefault();const i=P.findIndex(p=>p.id===a.dataset.ir);atual=-1;mostra(i,undefined);history.replaceState(null,'','#'+P[i].id);$('bancada').scrollIntoView({behavior:reduz.matches?'auto':'smooth'})});
+
+/* processo */
+const ST=[['Conversa','1 dia','Entendemos o negócio e o que dá mais retorno fazer primeiro.'],
+ ['Protótipo navegável','até 1 semana','Você clica nas telas antes de qualquer código, como nos projetos desta página.'],
+ ['Desenvolvimento','entregas semanais','Toda semana uma versão nova para você testar e opinar.'],
+ ['Lançamento e suporte','contínuo','Publicamos, treinamos sua equipe e seguimos melhorando.']];
+$('passos').innerHTML=ST.map((s,i)=>`<li style="--p:${(i+1)*25}%"><span class="qd">${s[1]}</span><h3>${s[0]}</h3><p>${s[2]}</p></li>`).join('');
+
+/* formulário: monta a mensagem para mandar no direct ou e-mail */
+$('fb').innerHTML=[...P.map(p=>p.neg),'Startup ou ideia nova','Outro'].map(x=>`<option>${x}</option>`).join('');
+$('form').addEventListener('submit',e=>{
+  e.preventDefault();
+  const t=`Olá, codevem! Sou ${$('fn').value.trim()} (${$('fb').value}).\n${$('fm').value.trim()||'Quero conversar sobre um projeto.'}`;
+  const o=$('saida');o.classList.add('on');
+  o.innerHTML=`<b>Mensagem pronta.</b> Copie e mande no direct do @codevem ou para contato.codevem@gmail.com.\n\n${esc(t)}<button type="button" class="bt az" id="cp">Copiar mensagem</button>`;
+  $('cp').onclick=()=>{const b=$('cp');(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>b.textContent='Copiada',()=>b.textContent='Selecione e copie o texto acima')};
+});
+
+/* borda do topo só depois de rolar */
+const topo=$('topo');addEventListener('scroll',()=>topo.classList.toggle('sc',scrollY>8),{passive:true});
 }
 </script>
 </body>
