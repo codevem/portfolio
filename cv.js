@@ -5,7 +5,7 @@
   const root = document.documentElement;
   if (inFrame) root.classList.add('pv');
   if (inFrame && qs.get('preview') === 'phone') root.classList.add('pvp');
-  const ids = {'agenda.html':'barbearia','marmita.html':'marmitaria','gestor.html':'comercio','orcamento.html':'prestador','catalogo.html':'loja','atendimento.html':'clinica'};
+  const ids = {'agenda.html':'saas','marmita.html':'app','gestor.html':'sistema','orcamento.html':'mvp','catalogo.html':'loja','atendimento.html':'automacao'};
   const page = location.pathname.split('/').pop() || '';
   const s = document.createElement('style');
   s.textContent = `body{-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}

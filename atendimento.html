@@ -4,139 +4,288 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Clínica Sorrir · Atendimento automático</title>
-<meta name="claude:search" content="Demo de um atendimento automático no WhatsApp para clínica odontológica. O paciente conversa com o robô, tira dúvidas de preço e endereço e marca consulta sozinho; ao lado, o painel da clínica mostra as conversas e os agendamentos criados.">
+<meta name="claude:search" content="Demo de atendimento automático no WhatsApp para uma clínica odontológica: o assistente entende texto livre, tira dúvidas de convênio e preço, marca a consulta direto na agenda a qualquer hora, trata urgência com prioridade e passa a conversa para a recepção quando precisa.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light;--bg:#E9F1F7;--ink:#10243A;--mut:#5B6E82;--line:#D5E1EB;--acc:#0E7FD0;--wa:#075E54;--wa2:#DCF8C6;--chat:#ECE5DD}
+:root{color-scheme:light;--bg:#EEF4F2;--card:#fff;--ink:#0B2B2A;--ink2:#2E4A48;--mut:#5E7573;--line:#D8E3E0;--verde:#0E6B5C;--verde2:#DDF0EB;--sol:#F4B63F;--sol2:#FFF4DA;--alerta:#C2412D;--alerta2:#FBE6E1;--wa:#0B5C4F;--wabg:#ECE5DB;--wame:#D7F5CF}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 Figtree,system-ui,sans-serif;overflow-x:clip}
-button,input{font:inherit;color:inherit}button{cursor:pointer}
-.stage{max-width:1240px;margin:0 auto;padding:24px 16px;display:grid;grid-template-columns:minmax(0,400px) minmax(0,1fr);gap:28px;align-items:start}
-.intro{grid-column:1/-1}
-.intro h1{margin:0;font-size:clamp(26px,3.4vw,40px);line-height:1.05;font-weight:800}
-.intro p{margin:6px 0 0;color:var(--mut);max-width:70ch}
-.phone{width:min(390px,100%);margin:0 auto;background:#111;border-radius:44px;padding:12px;box-shadow:0 30px 70px #10243a44}
-.scr{border-radius:34px;overflow:hidden;height:740px;display:flex;flex-direction:column;background:var(--chat)}
-.wh{background:var(--wa);color:#fff;display:flex;gap:10px;align-items:center;padding:30px 14px 12px}
-.wh .av{width:40px;height:40px;border-radius:50%;background:#fff;display:grid;place-items:center;color:var(--acc);font-weight:800}
-.wh small{opacity:.8;display:block}
-.msgs{flex:1;overflow-y:auto;padding:12px 10px;display:flex;flex-direction:column;gap:6px;background:var(--chat)}
-.m{max-width:84%;padding:8px 10px 18px;border-radius:10px;position:relative;white-space:pre-wrap;box-shadow:0 1px 1px #0001;font-size:14.5px}
-.m.bot{background:#fff;align-self:flex-start;border-top-left-radius:2px}
-.m.me{background:var(--wa2);align-self:flex-end;border-top-right-radius:2px}
-.m time{position:absolute;right:8px;bottom:3px;font-size:11px;color:#667}
-.qr{display:flex;flex-direction:column;gap:5px;align-self:flex-start;width:84%}
-.qr button{background:#fff;border:0;border-radius:10px;padding:10px;color:#0a7cff;font-weight:700;min-height:42px;box-shadow:0 1px 1px #0001}
-.qr button:hover{background:#f5fbff}
-.typing{align-self:flex-start;background:#fff;border-radius:10px;padding:10px 14px;display:flex;gap:4px}
-.typing i{width:7px;height:7px;border-radius:50%;background:#999;animation:b 1s infinite}
-.typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
-@keyframes b{0%,60%,100%{transform:none}30%{transform:translateY(-4px)}}
-.inp{display:flex;gap:6px;padding:8px;background:#F0F0F0}
-.inp input{flex:1;border:0;border-radius:99px;padding:10px 16px;font-size:16px;min-height:44px}
-.inp button{width:44px;height:44px;border-radius:50%;border:0;background:var(--wa);color:#fff;display:grid;place-items:center}
-button:focus-visible,input:focus-visible{outline:3px solid #7cc0ef;outline-offset:1px}
-.panel{display:flex;flex-direction:column;gap:14px}
-.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px}
-.kp{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
-.kp small{color:var(--mut);font-weight:600}.kp b{display:block;font-size:26px;font-weight:800}
-.ph{display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap}
-.ph h2{margin:0;font-size:20px}
-.conv{display:flex;flex-direction:column}
-.conv>div{display:grid;grid-template-columns:40px 1fr auto;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
-.ca{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font-weight:800;color:#fff}
-.tag{font-size:12px;font-weight:700;border-radius:99px;padding:2px 10px;white-space:nowrap}
-.t-bot{background:#E3F1FC;color:var(--acc)}.t-ag{background:#DDF3E4;color:#1D7A45}.t-hum{background:#FFF0D6;color:#9A6200}
-.sch{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:10px}
-.sch div{border-left:4px solid var(--acc);background:#F4F9FD;border-radius:8px;padding:10px 12px}
-.sch div.new{border-color:#1D9E55;background:#EAF8EF;animation:pop 1s}
-@keyframes pop{from{transform:scale(.95)}to{transform:none}}
-.flow{display:flex;gap:6px;flex-wrap:wrap}
-.flow button:hover{border-color:var(--acc);color:var(--acc)}.conv>div{cursor:pointer}.conv>div:hover{background:#F4F9FD}.det{grid-column:1/-1;background:#F4F9FD;border-radius:10px;padding:10px;font-size:14px}
-.flow button{cursor:pointer;font:inherit;color:inherit;min-height:38px;background:#F4F9FD;border:1px solid var(--line);border-radius:8px;padding:6px 10px;font-size:13px;font-weight:600}
-.mut{color:var(--mut)}
-@media(max-width:900px){.stage{grid-template-columns:1fr}}
-@media(max-width:430px){.phone{padding:0;background:none;box-shadow:none}.scr{border-radius:18px;height:78vh}}
-@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font:15.5px/1.5 Onest,system-ui,sans-serif;overflow-x:clip}
+button,input{font:inherit;color:inherit}button{cursor:pointer;border:0;background:none;padding:0}
+:focus-visible{outline:3px solid var(--verde);outline-offset:2px;border-radius:8px}
+h1,h2,h3{margin:0;letter-spacing:-.02em;font-weight:700}
+.palco{display:grid;grid-template-columns:400px minmax(0,1fr);gap:28px;max-width:1320px;margin:0 auto;padding:28px clamp(16px,3vw,36px) 48px;align-items:start}
+/* celular */
+.lado-cel{position:sticky;top:72px;display:flex;flex-direction:column;gap:14px}
+.pv .lado-cel{top:24px}
+.marca{display:flex;align-items:center;gap:12px}
+.marca .lg{width:44px;height:44px;border-radius:14px;background:var(--verde);display:grid;place-items:center;flex:none}
+.marca b{font-size:19px;display:block;line-height:1.1}
+.marca small{color:var(--mut)}
+.cel{background:#0B2B2A;border-radius:44px;padding:10px;box-shadow:0 40px 70px -34px rgba(11,43,42,.55)}
+.tela{border-radius:35px;overflow:hidden;height:720px;display:flex;flex-direction:column;background:var(--wabg)}
+.sb{background:var(--wa);color:#fff;display:flex;justify-content:space-between;padding:12px 22px 4px;font-size:12.5px;font-weight:600}
+.wcab{background:var(--wa);color:#fff;display:flex;align-items:center;gap:10px;padding:8px 14px 12px}
+.wcab .av{width:38px;height:38px;border-radius:50%;background:#fff;display:grid;place-items:center;flex:none}
+.wcab b{display:block;font-size:15.5px;line-height:1.2}
+.wcab small{opacity:.85;font-size:12.5px}
+.msgs{flex:1;overflow:auto;padding:14px 12px;display:flex;flex-direction:column;gap:6px;background-image:radial-gradient(rgba(11,43,42,.05) 1px,transparent 1px);background-size:14px 14px}
+.dia{align-self:center;background:#fff;border-radius:8px;font-size:12px;padding:3px 10px;color:var(--mut);margin:6px 0;box-shadow:0 1px 0 rgba(0,0,0,.05)}
+.m{max-width:84%;padding:7px 10px 6px;border-radius:12px;background:#fff;font-size:14.5px;line-height:1.4;box-shadow:0 1px 0 rgba(0,0,0,.06);white-space:pre-line;animation:entra .22s ease-out}
+.m small{display:block;text-align:right;font-size:11px;color:var(--mut);margin-top:2px}
+.m.eu{align-self:flex-end;background:var(--wame);border-top-right-radius:4px}
+.m.bot{align-self:flex-start;border-top-left-radius:4px}
+.m.hum{align-self:flex-start;border-top-left-radius:4px;border-left:3px solid var(--sol)}
+.m .quem{display:block;font-size:12px;font-weight:700;color:var(--verde);margin-bottom:1px}
+.m.hum .quem{color:#A06A00}
+.m .card{background:var(--verde2);border-radius:8px;padding:8px 10px;margin-top:6px;font-size:13.5px}
+.digit{align-self:flex-start;background:#fff;border-radius:12px;padding:10px 12px;display:flex;gap:4px}
+.digit i{width:6px;height:6px;border-radius:50%;background:#9AABA8;animation:pula 1s infinite}
+.digit i:nth-child(2){animation-delay:.15s}.digit i:nth-child(3){animation-delay:.3s}
+@keyframes pula{0%,60%,100%{transform:none;opacity:.5}30%{transform:translateY(-4px);opacity:1}}
+@keyframes entra{from{opacity:0;transform:translateY(6px)}}
+.rapidas{display:flex;gap:6px;flex-wrap:wrap;padding:8px 10px 0;background:var(--wabg)}
+.rapidas button{background:#fff;border:1px solid #CFE1DC;color:var(--verde);font-weight:600;font-size:13.5px;border-radius:999px;padding:7px 12px;min-height:36px}
+.rapidas button:hover{background:var(--verde2)}
+.escreve{display:flex;gap:8px;padding:8px 10px 12px;background:var(--wabg)}
+.escreve input{flex:1;height:44px;border-radius:999px;border:0;padding:0 16px;background:#fff}
+.escreve button{width:44px;height:44px;border-radius:50%;background:var(--wa);display:grid;place-items:center;flex:none}
+.dica{font-size:13.5px;color:var(--mut);margin:0;text-align:center}
+/* recepção */
+.rec{display:flex;flex-direction:column;gap:20px}
+.rtop{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap}
+.rtop h1{font-size:clamp(26px,2.6vw,34px);line-height:1.1}
+.rtop p{margin:6px 0 0;color:var(--mut)}
+.hora{display:flex;align-items:center;gap:10px;background:#fff;border:1px solid var(--line);border-radius:999px;padding:6px 6px 6px 14px;font-weight:600;font-size:14px}
+.hora button{border-radius:999px;padding:6px 12px;font-size:13.5px;font-weight:600;min-height:34px}
+.hora button[aria-pressed=true]{background:var(--ink);color:#fff}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.kpi{background:#fff;border:1px solid var(--line);border-radius:18px;padding:16px}
+.kpi small{color:var(--mut);font-weight:600;font-size:13px}
+.kpi b{display:block;font-size:30px;line-height:1.15;font-weight:800;letter-spacing:-.03em;margin-top:2px}
+.kpi span{font-size:13px;color:var(--mut)}
+.kpi.v{background:var(--verde);border-color:var(--verde);color:#fff}.kpi.v small,.kpi.v span{color:#BFE3DA}
+.duas{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:20px;align-items:start}
+.pn{background:#fff;border:1px solid var(--line);border-radius:20px;overflow:hidden}
+.pn .ph{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:14px 18px;border-bottom:1px solid var(--line)}
+.pn .ph h2{font-size:17px}
+.pn .ph small{color:var(--mut);font-size:13px}
+.filt{display:flex;gap:6px;padding:12px 18px 0;flex-wrap:wrap}
+.filt button{border:1px solid var(--line);border-radius:999px;padding:5px 12px;font-size:13.5px;font-weight:600;min-height:34px;color:var(--ink2)}
+.filt button[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.conv{list-style:none;margin:0;padding:8px}
+.conv li button{width:100%;text-align:left;display:grid;grid-template-columns:40px 1fr auto;gap:2px 12px;align-items:center;padding:10px;border-radius:14px}
+.conv li button:hover{background:#F5F9F8}
+.conv li button[aria-current=true]{background:var(--verde2)}
+.conv .av{grid-row:span 2;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:14px;color:#fff}
+.conv b{font-weight:600}
+.conv .ult{color:var(--mut);font-size:13.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.conv time{font-size:12px;color:var(--mut);text-align:right}
+.st{font-size:12px;font-weight:700;border-radius:999px;padding:2px 9px;white-space:nowrap;justify-self:end}
+.st.bot{background:var(--verde2);color:var(--verde)}.st.hum{background:var(--alerta2);color:var(--alerta)}.st.ok{background:#EEF2F1;color:var(--mut)}
+.urg{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--alerta);margin-right:6px;vertical-align:1px}
+.det{padding:16px 18px;border-top:1px solid var(--line);background:#FAFCFB;display:flex;flex-direction:column;gap:10px}
+.det .res{font-size:14px;color:var(--ink2);background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.det .res b{color:var(--ink)}
+.bts{display:flex;gap:8px;flex-wrap:wrap}
+.bt{height:42px;border-radius:12px;padding:0 16px;font-weight:600;font-size:14.5px;display:inline-flex;align-items:center;gap:8px;justify-content:center}
+.bt.v{background:var(--verde);color:#fff}.bt.v:hover{background:#0A5A4D}
+.bt.s{background:var(--sol);color:var(--ink)}.bt.s:hover{background:#E8A92D}
+.bt.l{border:1px solid var(--line);background:#fff}.bt.l:hover{border-color:var(--ink)}
+.bt:disabled{opacity:.45;cursor:not-allowed}
+.agenda{list-style:none;margin:0;padding:6px 0}
+.agenda li{display:grid;grid-template-columns:54px 1fr auto;gap:12px;align-items:center;padding:10px 18px;border-bottom:1px solid #EDF2F1}
+.agenda li:last-child{border-bottom:0}
+.agenda time{font-weight:700;font-size:15px}
+.agenda b{font-weight:600;display:block;line-height:1.25}
+.agenda small{color:var(--mut);font-size:13px}
+.agenda li.novo{background:var(--sol2);animation:brilha 1.6s ease-out}
+.agenda li.livre time,.agenda li.livre b{color:#9AABA8;font-weight:500}
+@keyframes brilha{from{background:#FFE29A}}
+.orig{font-size:11.5px;font-weight:700;border-radius:6px;padding:2px 7px}
+.orig.r{background:var(--verde2);color:var(--verde)}.orig.p{background:#EEF2F1;color:var(--mut)}
+.lemb{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 18px;border-top:1px solid var(--line);background:#FAFCFB;font-size:14px}
+.respostas{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;padding:14px 18px 18px}
+.resp{border:1px solid var(--line);border-radius:14px;padding:12px}
+.resp b{font-size:14px;display:block}
+.resp p{margin:4px 0 8px;font-size:13.5px;color:var(--mut)}
+.resp .bar{height:6px;background:#EDF2F1;border-radius:3px;overflow:hidden}
+.resp .bar i{display:block;height:100%;background:var(--verde);border-radius:3px}
+.resp small{font-size:12.5px;color:var(--mut)}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);background:var(--ink);color:#fff;padding:12px 18px;border-radius:12px;font-weight:600;font-size:14.5px;z-index:1003;opacity:0;transition:opacity .2s,transform .2s;pointer-events:none;max-width:calc(100% - 32px)}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+@media (max-width:1120px){.duas{grid-template-columns:1fr}.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:860px){.palco{grid-template-columns:1fr}.lado-cel{position:static;max-width:420px;width:100%;margin:0 auto}}
+@media (max-width:460px){.palco{padding:16px 12px 40px}.cel{padding:0;background:none;box-shadow:none}.tela{border-radius:22px;height:78svh;box-shadow:0 10px 30px -14px rgba(11,43,42,.4)}.respostas{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
-<div class="stage">
- <div class="intro"><h1>Clínica Sorrir: atendimento automático no WhatsApp</h1><p>O robô responde na hora, 24 horas por dia, tira dúvidas e marca a consulta direto na agenda. Converse com ele no celular (pode clicar nos botões ou digitar) e veja o painel da clínica atualizar.</p></div>
- <div class="phone"><div class="scr">
-   <div class="wh"><div class="av">S</div><div><b>Clínica Sorrir</b><small id="ws">online</small></div></div>
+<div class="palco">
+ <section class="lado-cel" aria-label="WhatsApp do paciente">
+  <div class="marca"><span class="lg"><svg width="26" height="26" viewBox="0 0 32 32" aria-hidden="true"><path d="M9 7c3-2 5 0 7 0s4-2 7 0 2 8 0 12-2 8-4 8-2-6-3-6-1 6-3 6-2-4-4-8-3-10 0-12z" fill="#fff"/><path d="M11 13q5 4 10 0" fill="none" stroke="#0E6B5C" stroke-width="2" stroke-linecap="round"/></svg></span><div><b>Clínica Sorrir</b><small>Teste como paciente: escreva do seu jeito.</small></div></div>
+  <div class="cel"><div class="tela">
+   <div class="sb"><span id="relogio">23:14</span><span>5G ▮▮▮</span></div>
+   <div class="wcab"><span class="av"><svg width="22" height="22" viewBox="0 0 32 32" aria-hidden="true"><path d="M9 7c3-2 5 0 7 0s4-2 7 0 2 8 0 12-2 8-4 8-2-6-3-6-1 6-3 6-2-4-4-8-3-10 0-12z" fill="#0E6B5C"/></svg></span><div><b>Clínica Sorrir</b><small id="wst">online</small></div></div>
    <div class="msgs" id="msgs" aria-live="polite"></div>
-   <form class="inp" id="f"><input id="t" placeholder="Mensagem" autocomplete="off" aria-label="Mensagem"><button aria-label="Enviar"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M3 20l18-8L3 4v6l12 2-12 2z"/></svg></button></form>
- </div></div>
- <section class="panel" aria-label="Painel da clínica">
-   <div class="kp" id="kp"></div>
-   <div class="card"><div class="ph"><h2>Conversas de hoje</h2><span class="mut">quem o robô resolveu e quem foi para a recepção</span></div><div class="conv" id="conv"></div></div>
-   <div class="card"><div class="ph"><h2>Agendamentos feitos pelo robô</h2></div><div class="sch" id="sch" style="margin-top:10px"></div></div>
-   <div class="card"><h2 style="margin:0 0 8px;font-size:20px">Fluxo configurado</h2><p class="mut" style="margin:0 0 8px">Clique numa etapa para ver o robô em ação no celular.</p><div class="flow" id="flow"><button data-fl="ola">Saudação</button><button data-fl="menu">Menu</button><button data-fl="ag">Agendar</button><button data-fl="pr">Preços e convênios</button><button data-fl="end">Endereço</button><button data-fl="hum">Recepção humana</button><button data-fl="lem">Lembrete 24h antes</button><button data-fl="pes">Pesquisa pós-consulta</button></div></div>
+   <div class="rapidas" id="rapidas"></div>
+   <form class="escreve" id="form"><input id="txt" autocomplete="off" placeholder="Ex.: tô com dor de dente" aria-label="Mensagem"><button aria-label="Enviar"><svg width="20" height="20" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M3 20.5 21 12 3 3.5v6.6L15 12 3 13.9z"/></svg></button></form>
+  </div></div>
+  <p class="dica">Experimente: "atende Unimed?", "quanto custa limpeza", "dor", "quero remarcar".</p>
+ </section>
+
+ <section class="rec" aria-label="Painel da recepção">
+  <div class="rtop">
+   <div><h1>Recepção</h1><p>Tudo que o assistente resolveu sozinho, e o que precisa de uma pessoa.</p></div>
+   <div class="hora" role="group" aria-label="Horário simulado">Simular: <button data-hora="noite" aria-pressed="true">23h, clínica fechada</button><button data-hora="dia" aria-pressed="false">10h, aberta</button></div>
+  </div>
+  <div class="kpis">
+   <div class="kpi v"><small>Resolvidas sem a recepção</small><b id="kAuto">0%</b><span>hoje</span></div>
+   <div class="kpi"><small>Tempo de resposta</small><b>4 s</b><span>antes: 3 h 40 min</span></div>
+   <div class="kpi"><small>Consultas marcadas</small><b id="kMarc">0</b><span id="kFora">0 fora do horário</span></div>
+   <div class="kpi"><small>Esperando a recepção</small><b id="kHum">0</b><span>com prioridade</span></div>
+  </div>
+  <div class="duas">
+   <div class="pn">
+    <div class="ph"><h2>Conversas</h2><small id="cConta"></small></div>
+    <div class="filt" id="filt"></div>
+    <ul class="conv" id="conv"></ul>
+    <div class="det" id="det"></div>
+   </div>
+   <div style="display:flex;flex-direction:column;gap:20px">
+    <div class="pn">
+     <div class="ph"><h2>Agenda de amanhã</h2><small>Dra. Helena · Dr. Rafael</small></div>
+     <ul class="agenda" id="agenda"></ul>
+     <div class="lemb"><span id="lembTxt">Lembrete de confirmação para quem tem horário amanhã</span><button class="bt l" id="lembBt">Enviar lembretes</button></div>
+    </div>
+    <div class="pn">
+     <div class="ph"><h2>O que mais perguntam</h2><small>respostas que o assistente já sabe</small></div>
+     <div class="respostas" id="resps"></div>
+    </div>
+   </div>
+  </div>
  </section>
 </div>
-<script src="cv.js"></script>
+<div class="toast" id="toast" role="status"></div>
+
 <script>
-{
-const $=i=>document.getElementById(i);
-const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const now=()=>new Date().toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'});
-const SVC=[['Avaliação gratuita','grátis'],['Limpeza e profilaxia','R$ 180'],['Clareamento a laser','R$ 890'],['Avaliação para aparelho','grátis'],['Implante (avaliação)','grátis']];
-const CONV=[{n:'Patrícia M.',c:'#E07A5F',l:'Agendou limpeza para quinta 10h',t:'t-ag',s:'Agendado'},{n:'Roberto',c:'#3D8EB9',l:'Perguntou se aceita Amil',t:'t-bot',s:'Resolvido'},{n:'Fernanda L.',c:'#8E6BBF',l:'Quer orçamento de prótese',t:'t-hum',s:'Recepção'},{n:'Caio',c:'#4E9F6E',l:'Pediu endereço às 23h14',t:'t-bot',s:'Resolvido'}];
-const SCH=[{n:'Patrícia M.',s:'Limpeza e profilaxia',d:'Qui 10:00'},{n:'Lucas T.',s:'Avaliação gratuita',d:'Sex 14:30'},{n:'Sônia R.',s:'Clareamento a laser',d:'Sex 17:00'}];
-let st={step:'menu'},stats={c:41,auto:34,ag:9};
-function panel(){
-  $('kp').innerHTML=`<div class="card"><small>Conversas hoje</small><b>${stats.c}</b></div><div class="card"><small>Resolvidas pelo robô</small><b>${Math.round(stats.auto/stats.c*100)}%</b></div><div class="card"><small>Consultas marcadas</small><b>${stats.ag}</b></div><div class="card"><small>Tempo de resposta</small><b>2 s</b></div>`;
-  $('conv').innerHTML=CONV.map((c,i)=>`<div data-cv="${i}" tabindex="0" role="button"><span class="ca" style="background:${c.c}">${esc(c.n[0])}</span><div><b>${esc(c.n)}</b><br><small class="mut">${esc(c.l)}</small></div><span class="tag ${c.t}">${c.s}</span></div>`).join('');
-  $('sch').innerHTML=SCH.map(s=>`<div class="${s.new?'new':''}"><b>${esc(s.d)}</b><br>${esc(s.n)}<br><small class="mut">${esc(s.s)}</small></div>`).join('');
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const PROC={limpeza:['Limpeza e avaliação','40 min','R$ 180, ou pelo convênio'],avaliacao:['Avaliação','30 min','gratuita na primeira vez'],clareamento:['Avaliação para clareamento','30 min','gratuita, o tratamento a partir de R$ 690'],urgencia:['Urgência (dor)','30 min','encaixe no mesmo dia']};
+const CONV=['Unimed Odonto','Amil Dental','OdontoPrev','Bradesco Dental','SulAmérica'];
+let hora='noite';
+const S={paciente:{nome:'Você',id:0},fluxo:null,proc:null,dia:null,hor:null,assumida:false,
+ agenda:[{h:'08:00',n:'Renata Alves',p:'Limpeza',o:'p',d:'Dra. Helena'},{h:'08:40',n:'',p:'',o:'',d:'Dra. Helena'},{h:'09:20',n:'Jorge Lima',p:'Canal, 2ª sessão',o:'p',d:'Dr. Rafael'},{h:'10:00',n:'Bianca Rocha',p:'Avaliação',o:'r',d:'Dra. Helena'},{h:'10:40',n:'',p:'',o:'',d:'Dr. Rafael'},{h:'14:00',n:'Davi Souza',p:'Clareamento',o:'r',d:'Dra. Helena'},{h:'14:40',n:'',p:'',o:'',d:'Dra. Helena'},{h:'15:20',n:'Lúcia Mendes',p:'Limpeza',o:'r',d:'Dr. Rafael'}],
+ convs:[
+  {id:1,n:'Marcos Paulo',c:'#C2412D',st:'hum',urg:1,t:'23:02',ult:'Quebrou um pedaço do dente comendo',res:'Dor forte e dente quebrado. O assistente orientou, ofereceu encaixe às 08:40 e pediu para a recepção confirmar com o dentista.'},
+  {id:2,n:'Fernanda Dias',c:'#0E6B5C',st:'ok',t:'22:47',ult:'Perfeito, obrigada! Até quinta.',res:'Perguntou se aceita Amil Dental. Marcou limpeza para quinta às 14:00 com a Dra. Helena.'},
+  {id:3,n:'Bianca Rocha',c:'#6B5BD6',st:'ok',t:'21:30',ult:'Confirmado ✅',res:'Respondeu ao lembrete e confirmou a avaliação de amanhã às 10:00.'},
+  {id:4,n:'Seu Antônio',c:'#A06A00',st:'hum',t:'20:15',ult:'Queria falar com a doutora sobre a prótese',res:'Pediu para falar com a doutora sobre a prótese. Fora do que o assistente resolve, ficou para a recepção às 8h.'},
+  {id:5,n:'Lúcia Mendes',c:'#2E7AA8',st:'ok',t:'19:58',ult:'Pode ser às 15:20 então',res:'Remarcou de terça para amanhã às 15:20 sem precisar ligar.'}
+ ],
+ marcadas:3,fora:2,filtro:'todas',sel:1,resp:{Convênios:41,'Preço da limpeza':33,Endereço:18,'Remarcar':24}};
+
+/* ---------- chat ---------- */
+const msgs=$('#msgs');
+function agora(){return hora==='noite'?'23:'+String(14+Math.floor(msgs.children.length/2)).padStart(2,'0'):'10:'+String(5+Math.floor(msgs.children.length/2)).padStart(2,'0')}
+function add(t,quem='bot',extra=''){const d=document.createElement('div');d.className='m '+quem;d.innerHTML=(quem==='bot'?'<span class="quem">Assistente Sorrir</span>':quem==='hum'?'<span class="quem">Carla, recepção</span>':'')+esc(t)+extra+`<small>${agora()}${quem==='eu'?' ✓✓':''}</small>`;msgs.appendChild(d);msgs.scrollTop=msgs.scrollHeight}
+function rap(l){$('#rapidas').innerHTML=l.map(([t,v])=>`<button type="button" data-r="${esc(v)}">${esc(t)}</button>`).join('')}
+let fila=Promise.resolve();
+function bot(t,extra='',ms=700){fila=fila.then(()=>new Promise(r=>{const d=document.createElement('div');d.className='digit';d.innerHTML='<i></i><i></i><i></i>';msgs.appendChild(d);msgs.scrollTop=msgs.scrollHeight;$('#wst').textContent='digitando…';setTimeout(()=>{d.remove();$('#wst').textContent='online';add(t,'bot',extra);r()},ms)}));return fila}
+const MENU=[['Marcar consulta','marcar'],['Convênios','convenio'],['Preços','preco'],['Remarcar ou cancelar','remarcar'],['Falar com a recepção','humano']];
+function inicio(){
+ msgs.innerHTML='<span class="dia">HOJE</span>';S.fluxo=null;
+ bot(hora==='noite'?'Oi! Aqui é o assistente da Clínica Sorrir 😊 A recepção volta às 8h, mas eu já consigo marcar sua consulta e tirar dúvidas agora.':'Oi! Aqui é o assistente da Clínica Sorrir 😊 Posso marcar sua consulta, tirar dúvidas ou te passar para a recepção.',``,500)
+ .then(()=>bot('Pode escrever do seu jeito ou tocar numa opção.','',500)).then(()=>rap(MENU));
 }
-function add(cls,html){const d=document.createElement('div');d.className='m '+cls;d.innerHTML=(cls==='bot'?html.replace(/\*(.+?)\*/g,'<b>$1</b>'):html)+`<time>${now()}${cls==='me'?' ✓✓':''}</time>`;$('msgs').appendChild(d);scroll()}
-function scroll(){const m=$('msgs');m.scrollTop=m.scrollHeight}
-function qr(opts){const d=document.createElement('div');d.className='qr';d.innerHTML=opts.map((o,i)=>`<button data-o="${i}">${esc(o[0])}</button>`).join('');d.onclick=e=>{const b=e.target.closest('button');if(!b)return;d.remove();const o=opts[+b.dataset.o];add('me',esc(o[0]));o[1]()};$('msgs').appendChild(d);scroll()}
-function clearQR(){document.querySelectorAll('.qr').forEach(q=>q.remove())}
-function bot(text,opts,delay=900){
-  clearQR();const t=document.createElement('div');t.className='typing';t.innerHTML='<i></i><i></i><i></i>';$('msgs').appendChild(t);scroll();$('ws').textContent='digitando…';
-  setTimeout(()=>{t.remove();$('ws').textContent='online';add('bot',text);if(opts)qr(opts)},delay);
+function entende(t){
+ const s=t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+ if(/dor|doendo|doi|quebr|inchad|sangr|urgen|emergen/.test(s))return'urgencia';
+ if(/convenio|plano|unimed|amil|odontoprev|bradesco|sulamerica|aceita/.test(s))return'convenio';
+ if(/preco|quanto|valor|custa|caro/.test(s))return'preco';
+ if(/remarc|cancel|desmarc|mudar|trocar o horario|nao vou poder/.test(s))return'remarcar';
+ if(/endereco|onde fica|localiza|estaciona/.test(s))return'endereco';
+ if(/atendente|humano|pessoa|recepcao|falar com|doutor|dra|dr\b/.test(s))return'humano';
+ if(/marc|agend|consulta|horario|limpeza|clarea|avalia/.test(s))return'marcar';
+ if(/^(oi|ola|bom dia|boa tarde|boa noite|eai|opa)/.test(s))return'oi';
+ if(/obrigad|valeu|brigad/.test(s))return'obrigado';
+ return null}
+function responde(v,txt){
+ rap([]);
+ if(S.assumida&&txt){return}
+ if(S.fluxo==='nome'&&txt){S.paciente.nome=txt.trim().split(' ').slice(0,2).map(w=>w[0].toUpperCase()+w.slice(1)).join(' ');return confirma()}
+ switch(v){
+  case'oi':bot('Oi! Como posso ajudar?').then(()=>rap(MENU));break;
+  case'obrigado':bot('Imagina! Qualquer coisa é só chamar aqui 😊').then(()=>rap(MENU));break;
+  case'marcar':S.fluxo='proc';bot('Claro! Qual é o motivo da consulta?').then(()=>rap([['Limpeza','p:limpeza'],['Avaliação','p:avaliacao'],['Clareamento','p:clareamento'],['Estou com dor','p:urgencia']]));break;
+  case'urgencia':S.proc='urgencia';S.fluxo='urg';bot('Sinto muito pela dor 😕 Vou te ajudar rápido. De 0 a 10, quanto está doendo?').then(()=>rap([['Até 5','dor:5'],['De 6 a 8','dor:8'],['9 ou 10','dor:10']]));break;
+  case'convenio':S.resp.Convênios++;bot('Atendemos estes convênios:\n'+CONV.map(c=>'• '+c).join('\n')+'\n\nE também particular, com Pix ou cartão em até 6x.').then(()=>bot('Quer aproveitar e marcar?','',400)).then(()=>rap([['Quero marcar','marcar'],['Outra dúvida','menu']]));break;
+  case'preco':S.resp['Preço da limpeza']++;bot('Alguns valores no particular:\n• Avaliação: gratuita na primeira vez\n• Limpeza: R$ 180\n• Clareamento: a partir de R$ 690\n\nPelo convênio, a limpeza sai sem custo na maioria dos planos.').then(()=>rap([['Marcar limpeza','p:limpeza'],['Ver convênios','convenio']]));break;
+  case'endereco':S.resp.Endereço++;bot('Ficamos na Av. Rondon Pacheco, 1200, sala 304, em Uberlândia. Tem estacionamento no subsolo do prédio.').then(()=>rap(MENU));break;
+  case'remarcar':S.resp.Remarcar++;bot('Achei sua consulta: Limpeza, quinta às 14:00 com a Dra. Helena. O que prefere?').then(()=>rap([['Remarcar','marcar'],['Cancelar','cancelar'],['Deixa como está','menu']]));break;
+  case'cancelar':bot('Pronto, cancelei e liberei o horário para outro paciente. Se quiser marcar de novo, é só me chamar.').then(()=>{toast('Horário de quinta liberado na agenda');rap(MENU)});break;
+  case'humano':passa('Pediu para falar com a recepção.');break;
+  case'menu':bot('O que mais posso fazer por você?','',400).then(()=>rap(MENU));break;
+  default:
+   if(v&&v.startsWith('p:')){S.proc=v.slice(2);if(S.proc==='urgencia')return responde('urgencia');const p=PROC[S.proc];bot(`${p[0]}: dura ${p[1]}, ${p[2]}. Qual dia fica melhor?`).then(()=>rap([['Amanhã','d:Amanhã'],['Quinta','d:Quinta'],['Sexta','d:Sexta']]));return}
+   if(v&&v.startsWith('dor:')){const n=+v.slice(4);if(n>=9){bot('Entendi, é urgente. Já avisei a equipe com prioridade.').then(()=>bot('Enquanto isso: evite mastigar do lado que dói e não coloque remédio direto no dente. Tenho um encaixe amanhã às 08:40, posso segurar para você?')).then(()=>rap([['Pode segurar','urgok'],['Prefiro falar com alguém','humano']]))}else{S.dia='Amanhã';bot('Certo. Tenho encaixe amanhã. Qual horário?').then(()=>rap(livres().map(h=>[h,'h:'+h])))}return}
+   if(v==='urgok'){S.dia='Amanhã';S.hor='08:40';S.fluxo='nome';bot('Segurei amanhã às 08:40 com a Dra. Helena. Qual é o seu nome completo?');return}
+   if(v&&v.startsWith('d:')){S.dia=v.slice(2);const l=livres();bot(`${S.dia} tenho estes horários livres:`).then(()=>rap(l.map(h=>[h,'h:'+h])));return}
+   if(v&&v.startsWith('h:')){S.hor=v.slice(2);S.fluxo='nome';bot('Ótimo! Para deixar reservado, qual é o seu nome completo?');return}
+   bot('Não tenho certeza se entendi 🤔 Posso te ajudar com uma destas opções, ou te passo para a recepção.').then(()=>rap(MENU));
+ }
 }
-function days(){const r=[];const d=new Date();while(r.length<3){d.setDate(d.getDate()+1);if(d.getDay()>0&&d.getDay()<6)r.push(new Date(d))}return r}
-const dl=d=>d.toLocaleDateString('pt-BR',{weekday:'short',day:'2-digit',month:'2-digit'}).replace('.','');
-function menu(t){st={step:'menu'};bot(t||'Como posso te ajudar?',[['Agendar consulta',agendar],['Preços e convênios',precos],['Endereço e horário',endereco],['Falar com a recepção',humano]])}
-function agendar(){st={step:'svc'};bot('Ótimo! Qual atendimento você procura?',SVC.map(s=>[s[0]+' · '+s[1],()=>dia(s[0])]))}
-function dia(s){st={step:'dia',s};bot(`*${s}*. Tenho estes dias com horário livre:`,days().map(d=>[dl(d),()=>hora(d)]))}
-function hora(d){st.d=d;const H=['08:30','10:00','14:30','16:00','18:30'].filter((_,i)=>(d.getDate()+i)%4);bot(`Horários para ${dl(d)}:`,H.map(h=>[h,()=>{st.h=h;st.step='nome';bot('Perfeito. Para confirmar, me diz seu nome completo?')}]))}
-function confirmar(nome){st.n=nome;st.step='conf';bot(`Confere, ${esc(nome.split(' ')[0])}?\n\n📅 ${dl(st.d)} às ${st.h}\n🦷 ${st.s}\n📍 Av. Brasil, 1500 · sala 302`,[['Confirmar',()=>{
-  SCH.unshift({n:nome,s:st.s,d:dl(st.d)+' '+st.h,new:true});stats.ag++;stats.c++;stats.auto++;CONV.unshift({n:nome,c:'#0E7FD0',l:'Agendou '+st.s.toLowerCase()+' pelo robô',t:'t-ag',s:'Agendado'});panel();
-  bot('Consulta marcada! ✅ Vou te lembrar 24 horas antes. Se precisar remarcar, é só chamar aqui.',[['Voltar ao menu',()=>menu()]])}],['Mudar horário',()=>dia(st.s)]])}
-function precos(){bot('Avaliação é *gratuita*.\nLimpeza: R$ 180\nClareamento a laser: R$ 890\nAparelho: a partir de R$ 189/mês\n\nAceitamos Amil Dental, Bradesco Dental e OdontoPrev. Parcelamos em até 10× no cartão.',[['Agendar avaliação grátis',()=>dia('Avaliação gratuita')],['Voltar ao menu',()=>menu()]])}
-function endereco(){bot('📍 Av. Brasil, 1500 · sala 302 · Centro\nEstacionamento conveniado no prédio.\n\n🕗 Seg a sex 8h às 20h · sáb 8h às 13h',[['Agendar consulta',agendar],['Voltar ao menu',()=>menu()]])}
-function humano(){stats.c++;CONV.unshift({n:'Você',c:'#9A6200',l:'Pediu para falar com a recepção',t:'t-hum',s:'Recepção'});panel();bot('Certo! Já avisei a recepção. A Júlia te responde em instantes por aqui. (Na demo, ela não vai responder 🙂)',[['Voltar ao menu',()=>menu()]])}
-$('f').addEventListener('submit',e=>{e.preventDefault();const v=$('t').value.trim();if(!v)return;$('t').value='';clearQR();add('me',esc(v));const x=v.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
-  if(st.step==='nome'){if(v.length<3){bot('Pode me dizer seu nome completo?');return}confirmar(v);return}
-  if(/agend|marcar|consulta|horario disp/.test(x))agendar();
-  else if(/preco|valor|quanto|custa|convenio|plano/.test(x))precos();
-  else if(/endereco|onde|fica|horario|abre|fecha/.test(x))endereco();
-  else if(/atendente|humano|pessoa|recepcao/.test(x))humano();
-  else if(/^(oi|ola|bom dia|boa tarde|boa noite|e ai)/.test(x))menu('Oi! 😊 Sou a assistente virtual da Clínica Sorrir.');
-  else if(/clare/.test(x))dia('Clareamento a laser');
-  else if(/limpe/.test(x))dia('Limpeza e profilaxia');
-  else if(/aparelho|orto/.test(x))dia('Avaliação para aparelho');
-  else menu('Não entendi muito bem 😅 Escolhe uma opção abaixo:');
+function livres(){return S.dia==='Amanhã'?S.agenda.filter(a=>!a.n).map(a=>a.h):S.dia==='Quinta'?['09:20','11:00','16:00']:['08:00','13:20','17:40']}
+function confirma(){
+ S.fluxo=null;const p=PROC[S.proc||'avaliacao'];const urg=S.proc==='urgencia';
+ bot(`Prontinho, ${S.paciente.nome.split(' ')[0]}! Sua consulta está marcada ✅`,`<div class="card"><b>${esc(p[0])}</b><br>${S.dia}, ${S.hor} · ${(S.dia==='Amanhã'&&(S.agenda.find(a=>a.h===S.hor)||{}).d)||'Dr. Rafael'}<br>Av. Rondon Pacheco, 1200, sala 304</div>`).then(()=>bot('Vou te lembrar um dia antes por aqui. Se precisar remarcar, é só escrever "remarcar".','',500)).then(()=>rap([['Obrigado!','obrigado'],['Como chego?','endereco']]));
+ S.marcadas++;if(hora==='noite')S.fora++;
+ const c={id:Date.now(),n:S.paciente.nome,c:'#0E6B5C',st:urg?'hum':'ok',urg:urg?1:0,t:agora(),ult:`Marcou ${p[0].toLowerCase()} · ${S.dia} ${S.hor}`,res:`${urg?'Chegou com dor. ':''}Marcou ${p[0].toLowerCase()} para ${S.dia.toLowerCase()} às ${S.hor}${hora==='noite'?', às '+agora()+' com a clínica fechada':''}. Nenhuma pessoa precisou responder.`,eu:1};
+ S.convs.unshift(c);S.sel=c.id;
+ if(S.dia==='Amanhã'){const a=S.agenda.find(x=>x.h===S.hor);if(a&&!a.n){Object.assign(a,{n:S.paciente.nome,p:p[0],o:'r',novo:1})}}
+ else toast(`Consulta de ${S.dia.toLowerCase()} às ${S.hor} entrou na agenda`);
+ painel();
+}
+function passa(motivo){
+ bot(hora==='noite'?'Combinado. A recepção volta às 8h e sua conversa já fica no topo da fila, com tudo que você me contou. Ninguém vai te perguntar de novo 😉':'Já chamei a recepção. A Carla vai continuar daqui com tudo que você me contou.').then(()=>rap([]));
+ const c={id:Date.now(),n:S.paciente.nome==='Você'?'Você (teste)':S.paciente.nome,c:'#C2412D',st:'hum',urg:S.proc==='urgencia'?1:0,t:agora(),ult:motivo,res:motivo+' O assistente juntou o histórico para a recepção não precisar perguntar de novo.',eu:1};
+ S.convs.unshift(c);S.sel=c.id;painel();
+}
+function envia(t){if(!t.trim())return;add(t,'eu');if(S.assumida)return;let v=S.fluxo==='nome'?null:entende(t);if(v==='marcar'){const n=t.toLowerCase();if(/limpeza/.test(n))v='p:limpeza';else if(/clarea/.test(n))v='p:clareamento';else if(/avalia/.test(n))v='p:avaliacao'}responde(v,S.fluxo==='nome'?t:null)}
+$('#form').addEventListener('submit',e=>{e.preventDefault();const t=$('#txt').value;$('#txt').value='';
+ if(S.assumida&&e.submitter===undefined){}
+ envia(t)});
+$('#rapidas').addEventListener('click',e=>{const b=e.target.closest('[data-r]');if(!b)return;add(b.textContent,'eu');responde(b.dataset.r)});
+
+/* ---------- painel ---------- */
+function painel(){
+ const fil=S.convs.filter(c=>S.filtro==='todas'||(S.filtro==='hum'?c.st==='hum':c.st!=='hum'));
+ const tot=S.convs.length,auto=S.convs.filter(c=>c.st!=='hum').length;
+ $('#kAuto').textContent=Math.round(auto/tot*100)+'%';$('#kMarc').textContent=S.marcadas;$('#kFora').textContent=S.fora+' fora do horário';
+ const hum=S.convs.filter(c=>c.st==='hum');$('#kHum').textContent=hum.length;$('#kHum').nextElementSibling.textContent=hum.filter(c=>c.urg).length+' com prioridade';
+ $('#cConta').textContent=tot+' hoje';
+ $('#filt').innerHTML=[['todas','Todas'],['hum','Precisam de você ('+hum.length+')'],['bot','Resolvidas']].map(([k,l])=>`<button data-f="${k}" aria-pressed="${S.filtro===k}">${l}</button>`).join('');
+ $('#conv').innerHTML=fil.map(c=>`<li><button data-c="${c.id}" aria-current="${S.sel===c.id}"><span class="av" style="background:${c.c}">${esc(c.n.split(' ').map(w=>w[0]).slice(0,2).join(''))}</span><b>${c.urg?'<span class="urg" aria-label="Prioridade"></span>':''}${esc(c.n)}</b><span class="st ${c.st==='hum'?'hum':c.st==='bot'?'bot':'ok'}">${c.st==='hum'?'Precisa de você':'Resolvida pelo assistente'}</span><span class="ult">${esc(c.ult)}</span><time>${c.t}</time></button></li>`).join('')||'<li style="padding:16px;color:var(--mut)">Nada por aqui agora.</li>';
+ const s=S.convs.find(c=>c.id===S.sel)||S.convs[0];
+ $('#det').innerHTML=s?`<div class="res"><b>Resumo do assistente:</b> ${esc(s.res)}</div><div class="bts">${s.st==='hum'?`<button class="bt s" data-assumir="${s.id}">Assumir conversa</button><button class="bt l" data-resolver="${s.id}">Marcar como resolvida</button>`:`<button class="bt l" data-assumir="${s.id}">Abrir conversa</button>`}</div>`:'';
+ $('#agenda').innerHTML=S.agenda.map(a=>a.n?`<li class="${a.novo?'novo':''}"><time>${a.h}</time><div><b>${esc(a.n)}</b><small>${esc(a.p)} · ${a.d}</small></div><span class="orig ${a.o}">${a.o==='r'?'Pelo assistente':'Pela recepção'}</span></li>`:`<li class="livre"><time>${a.h}</time><div><b>Horário livre</b><small>${a.d}</small></div><span></span></li>`).join('');
+ S.agenda.forEach(a=>a.novo=0);
+ const mx=Math.max(...Object.values(S.resp));
+ $('#resps').innerHTML=Object.entries(S.resp).map(([k,v])=>`<div class="resp"><b>${k}</b><p>${{Convênios:'Lista os planos aceitos e oferece marcar.','Preço da limpeza':'Valor particular e cobertura do convênio.',Endereço:'Endereço, sala e estacionamento.',Remarcar:'Acha a consulta e troca sem ligar.'}[k]}</p><div class="bar"><i style="width:${v/mx*100}%"></i></div><small>${v} vezes esta semana</small></div>`).join('');
+}
+let tt;function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),2600)}
+document.addEventListener('click',e=>{
+ const g=k=>e.target.closest(k);let el;
+ if(el=g('[data-f]')){S.filtro=el.dataset.f;painel();return}
+ if(el=g('[data-c]')){S.sel=+el.dataset.c;painel();return}
+ if(el=g('[data-resolver]')){const c=S.convs.find(x=>x.id==el.dataset.resolver);c.st='ok';c.urg=0;c.ult='Resolvida pela recepção';painel();toast('Conversa resolvida');return}
+ if(el=g('[data-assumir]')){const c=S.convs.find(x=>x.id==el.dataset.assumir);
+  if(c.eu){S.assumida=true;rap([]);add('Oi! Aqui é a Carla, da recepção. Já li tudo que você conversou com o assistente. Vou confirmar com o dentista e te respondo em seguida 🙂','hum');c.st='ok';c.ult='Recepção assumiu';painel();toast('Você assumiu. O assistente parou de responder nesta conversa.')}
+  else{toast(c.st==='hum'?`Conversa de ${c.n.split(' ')[0]} aberta. Na versão real, você responde daqui mesmo.`:`Histórico de ${c.n.split(' ')[0]} aberto`)}return}
+ if(el=g('[data-hora]')){hora=el.dataset.hora;document.querySelectorAll('[data-hora]').forEach(b=>b.setAttribute('aria-pressed',b===el));$('#relogio').textContent=hora==='noite'?'23:14':'10:05';S.assumida=false;inicio();return}
+ if(g('#lembBt')){const n=S.agenda.filter(a=>a.n).length;$('#lembBt').disabled=true;$('#lembBt').textContent='Enviados';$('#lembTxt').textContent=`${n} lembretes enviados. Quem não confirmar até 18h, a recepção vê aqui.`;toast(`${n} pacientes receberam o lembrete no WhatsApp`);return}
 });
-$('flow').addEventListener('click',e=>{const b=e.target.closest('[data-fl]');if(!b)return;const k=b.dataset.fl;
-  if(k==='ola')bot('Olá! 👋 Bem-vindo à *Clínica Sorrir*. Sou a assistente virtual e respondo na hora, a qualquer hora.');
-  if(k==='menu')menu();if(k==='ag')agendar();if(k==='pr')precos();if(k==='end')endereco();if(k==='hum')humano();
-  if(k==='lem')bot('🔔 *Lembrete*: sua consulta é amanhã às 10:00 na Clínica Sorrir. Confirma presença?',[['Confirmo ✅',()=>bot('Obrigada! Te esperamos 😊')],['Preciso remarcar',agendar]]);
-  if(k==='pes')bot('Como foi seu atendimento hoje? Sua opinião ajuda muito 💙',[['⭐⭐⭐⭐⭐ Excelente',()=>bot('Que bom! Obrigada pela avaliação.')],['⭐⭐⭐ Regular',()=>bot('Obrigada. A gerência vai entrar em contato para entender como melhorar.')]]);
-});
-$('conv').addEventListener('click',e=>{const r=e.target.closest('[data-cv]');if(!r)return;const c=CONV[+r.dataset.cv];const open=r.querySelector('.det');document.querySelectorAll('.det').forEach(d=>d.remove());if(open)return;
-  const d=document.createElement('div');d.className='det';d.innerHTML=`<b>Resumo da conversa:</b> ${esc(c.l)}.<br><small class="mut">Atendido ${c.t==='t-hum'?'pela recepção':'100% pelo robô'} · tempo de resposta 2 s</small><br><button class="tag t-hum" style="border:0;margin-top:6px;cursor:pointer;min-height:32px" data-take>Assumir conversa</button>`;r.appendChild(d);
-  d.querySelector('[data-take]').onclick=ev=>{ev.stopPropagation();c.t='t-hum';c.s='Recepção';panel()}});
-$('conv').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.dataset.cv!==undefined)e.target.click()});
-panel();
-bot('Olá! 👋 Bem-vindo à *Clínica Sorrir*. Sou a assistente virtual e respondo na hora, a qualquer hora.',null,500);
-setTimeout(()=>menu(),1500);
-}
+painel();inicio();
 </script>
+<script src="cv.js"></script>
 </body>
 </html>
