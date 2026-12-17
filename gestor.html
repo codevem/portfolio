@@ -166,8 +166,10 @@ tr.out td:first-child{box-shadow:inset 3px 0 0 var(--bad)}
   .pv .lado{top:0;height:auto}
   .lado::-webkit-scrollbar{display:none}
   .marca div,.lado .pe{display:none}
-  .marca{padding:0}
-  .lado nav{flex-direction:row}
+  .marca{padding:0;flex:none}
+  .lado{overflow:visible;gap:12px}
+  .lado nav{flex-direction:row;flex:1;min-width:0;overflow-x:auto;scrollbar-width:none;-webkit-mask-image:linear-gradient(90deg,#000 82%,transparent);mask-image:linear-gradient(90deg,#000 82%,transparent)}
+  .lado nav::-webkit-scrollbar{display:none}
   .lado nav button{white-space:nowrap;padding:8px 10px;flex:none}
   .lado nav button svg{display:none}
   main{padding:18px 14px 40px}
