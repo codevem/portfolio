@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Prévia · codevem</title><meta name="robots" content="noindex"><style>body{background:#0D0C0A;margin:0}</style></head><body>
+<script>
+(async()=>{
+const q=new URLSearchParams(location.search);
+const N=(q.get('b')||'Sua Barbearia').slice(0,40).replace(/[<>&"'`$\\]/g,'');
+const B=(q.get('bairro')||'Uberlândia').slice(0,30).replace(/[<>&"'`$\\]/g,'');
+const stop=/^(barbearia|barbearias|barber|barbershop|club|shop|the|da|do|de|dos|das|e)$/i;
+let w=N.split(/\s+/).filter(x=>x&&!stop.test(x)); if(!w.length) w=N.split(/\s+/);
+const ini=(w.length>1?w[0][0]+w[1][0]:w[0].slice(0,2)).toUpperCase();
+const EMB=`<circle cx="100" cy="100" r="96" fill="#0D0C0A"/><circle cx="100" cy="100" r="88" fill="none" stroke="#D4A84B" stroke-width="3"/><circle cx="100" cy="100" r="81" fill="none" stroke="#D4A84B" stroke-width="1" stroke-dasharray="2 4"/><text x="100" y="118" text-anchor="middle" font-family="Anton,Impact,sans-serif" font-size="62" fill="#EFE8DA" letter-spacing="2">${ini}</text><text x="100" y="150" text-anchor="middle" font-family="Barlow,Arial,sans-serif" font-size="13" font-weight="700" fill="#D4A84B" letter-spacing="4">BARBEARIA</text>`;
+let t=await (await fetch('queiroz-app.html')).text();
+t=t.replace(/const EMB='[^\n]*?';/, 'const EMB='+JSON.stringify(EMB)+';')
+ .replace(/Queiroz Barbearia/g,N).replace(/Queiroz/g,N)
+ .replace(/O Vinicius já/g,'O barbeiro já').replace(/O Vini já/g,'O barbeiro já').replace(/Vinicius|Vini/g,'o barbeiro')
+ .replace(/Pampulha · Uberlândia/g,B==='Uberlândia'?'Uberlândia':B+' · Uberlândia').replace(/Pampulha/g,B)
+ .replace('<head>','<head><base href="'+location.href.replace(/[^\/]*$/,'')+'">');
+document.open();document.write(t);document.close();
+})();
+</script></body></html>
