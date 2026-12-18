@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Queiroz Barbearia · case codevem</title>
+<meta name="description" content="Agendamento online, lembrete no WhatsApp e painel de gestão para barbearia. Case real feito pela codevem em Uberlândia.">
+<meta property="og:title" content="Queiroz Barbearia · case codevem">
+<meta property="og:description" content="O cliente agenda sozinho, recebe lembrete no WhatsApp e o barbeiro acompanha tudo no painel.">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bk:#0D0C0A;--c1:#171512;--c2:#221F1A;--line:#2E2A23;--gold:#D4A84B;--gold2:#F0D9A0;--bone:#EFE8DA;--mut:#B0A795}
+*{box-sizing:border-box}
+html{background:var(--bk)}
+body{margin:0;min-height:100vh;color:var(--bone);font:16px/1.55 Barlow,Arial,sans-serif;-webkit-font-smoothing:antialiased;
+ background:radial-gradient(120% 60% at 50% -10%,rgba(212,168,75,.16),transparent 60%),var(--bk)}
+main{max-width:560px;margin:0 auto;padding:40px 22px 56px}
+.by{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--mut);text-align:center}
+.by b{color:var(--gold);font-weight:600}
+.emb{display:block;width:112px;height:112px;margin:22px auto 18px;animation:rise .7s ease-out both}
+h1{font:400 clamp(40px,11vw,58px)/1 Anton,Impact,sans-serif;text-transform:uppercase;text-align:center;margin:0;letter-spacing:.01em;animation:rise .7s .08s ease-out both}
+.lead{text-align:center;color:var(--mut);margin:16px auto 30px;max-width:420px;font-size:17px;animation:rise .7s .16s ease-out both}
+.lead strong{color:var(--bone);font-weight:600}
+ol{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+li{animation:rise .6s ease-out both}
+li:nth-child(1){animation-delay:.24s}li:nth-child(2){animation-delay:.32s}li:nth-child(3){animation-delay:.4s}
+a.card{display:grid;grid-template-columns:44px 1fr 20px;gap:14px;align-items:center;padding:18px;border:1px solid var(--line);border-radius:18px;background:var(--c1);color:inherit;text-decoration:none;transition:border-color .2s,transform .2s}
+a.card:active{transform:scale(.985)}
+@media (hover:hover){a.card:hover{border-color:var(--gold);transform:translateY(-2px)}}
+.n{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:var(--gold);color:var(--bk);font:400 22px Anton,Impact,sans-serif}
+.t{font-weight:700;font-size:18px;line-height:1.2}
+.d{color:var(--mut);font-size:14.5px;margin-top:3px}
+.ar{color:var(--gold);font-size:20px}
+.note{margin:30px 0 0;padding:18px;border-radius:16px;background:var(--c2);font-size:15px;color:var(--mut)}
+.note b{color:var(--bone)}
+footer{margin-top:34px;text-align:center;font-size:13px;color:var(--mut)}
+footer a{color:var(--gold);text-decoration:none}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+ <p class="by">Case <b>codevem</b> · Uberlândia</p>
+ <img class="emb" src="queiroz-emblema.svg" alt="Emblema da Queiroz Barbearia">
+ <h1>Queiroz<br>Barbearia</h1>
+ <p class="lead">O sistema que fizemos para o Vinicius: <strong>o cliente agenda sozinho</strong>, recebe lembrete no WhatsApp, e o barbeiro acompanha agenda e caixa num painel.</p>
+ <ol>
+  <li><a class="card" href="queiroz-apresentacao.html"><span class="n">1</span><span><span class="t">Apresentação</span><span class="d">Como funciona, do clique do cliente ao lembrete</span></span><span class="ar">→</span></a></li>
+  <li><a class="card" href="queiroz-app.html"><span class="n">2</span><span><span class="t">App do cliente</span><span class="d">Teste: escolha o serviço e marque um horário</span></span><span class="ar">→</span></a></li>
+  <li><a class="card" href="queiroz-painel.html"><span class="n">3</span><span><span class="t">Painel de gestão</span><span class="d">O que o barbeiro vê: agenda, clientes e caixa</span></span><span class="ar">→</span></a></li>
+ </ol>
+ <p class="note"><b>Quer um assim para a sua barbearia?</b> É só responder a mensagem no WhatsApp que a gente monta com a sua marca, seus serviços e seus horários.</p>
+ <footer>Preços e nomes de clientes são de exemplo. Feito pela <a href="https://codevem.vercel.app">codevem</a>.</footer>
+</main>
+</body>
+</html>
